@@ -3,14 +3,15 @@ use core::{
     ffi::CStr,
     fmt::Write,
     net::Ipv4Addr,
-    sync::atomic::{AtomicBool, Ordering},
+    sync::atomic::{AtomicBool, AtomicU32, Ordering},
 };
 
 use defmt::{error, info};
 use embassy_executor::Spawner;
+use embassy_futures::select::{Either, select};
 use embassy_net::{DhcpConfig, Ipv4Cidr, Runner, StackResources, StaticConfigV4};
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal};
-use embassy_time::{Duration, Timer};
+use embassy_time::{Duration, Instant, Timer};
 use esp_hal::{
     peripherals::{SHA, WIFI},
     ram,
@@ -59,6 +60,10 @@ const MAX_RECOVERY_REBOOTS: u32 = 2;
 // Attempts to start the setup network before rebooting
 const SETUP_NETWORK_ATTEMPTS: u32 = 3;
 const SETUP_NETWORK_RETRY_DELAY: Duration = Duration::from_secs(1);
+// The open setup network closes after this long without a request to the
+// setup page, until setup mode is started again (middle button held, or power
+// cycle): limits how long it's open on a map nobody sets up
+const SETUP_NETWORK_IDLE_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 // Elliptic-curve operations in a row in a TLS handshake (about 10 ms for P-256)
 const TLS_ECP_MAX_OPS: u32 = 200;
 
@@ -85,6 +90,14 @@ static WIFI_NET_SIGNAL: Signal<CriticalSectionRawMutex, WifiNetEvent> = Signal::
 static PROVISIONING: AtomicBool = AtomicBool::new(false);
 static PROVISIONING_FINISHED: Signal<CriticalSectionRawMutex, ()> = Signal::new();
 
+// Whether the setup network is open, and when (seconds since boot) it opened
+// or the setup page last made a request
+static SETUP_NETWORK_OPEN: AtomicBool = AtomicBool::new(false);
+static SETUP_NETWORK_ACTIVE_AT_SECS: AtomicU32 = AtomicU32::new(0);
+// Set once the setup network closed after its idle timeout (the map dark),
+// until setup mode starts again
+static SETUP_NETWORK_CLOSED_IDLE: AtomicBool = AtomicBool::new(false);
+
 // Recovery reboots in a row (see REBOOT_AFTER_FAILURES), kept across resets
 // until connected: a count and its complement, RTC memory holds garbage after
 // power on, which doesn't pass for one
@@ -105,6 +118,40 @@ pub fn is_provisioning() -> bool {
 /// Waits until provisioning (maybe) finished: check with `is_provisioning`.
 pub async fn wait_provisioning_finished() {
     PROVISIONING_FINISHED.wait().await
+}
+
+/// Whether the setup network is open (setup mode, not closed after its idle
+/// timeout).
+pub fn is_setup_network_open() -> bool {
+    SETUP_NETWORK_OPEN.load(Ordering::Relaxed)
+}
+
+/// Keeps the setup network open: the setup page made a request.
+pub fn on_setup_network_activity() {
+    SETUP_NETWORK_ACTIVE_AT_SECS.store(Instant::now().as_secs() as u32, Ordering::Relaxed);
+}
+
+/// Whether the setup network closed after its idle timeout, and the map waits
+/// dark in setup mode for a button press to open it again.
+pub fn is_setup_network_closed_idle() -> bool {
+    SETUP_NETWORK_CLOSED_IDLE.load(Ordering::Relaxed)
+}
+
+/// Opens the setup network again after its idle timeout closed it. Still in
+/// setup mode (no credentials): nothing to clear, unlike `start_provisioning`.
+pub async fn reopen_setup_network() {
+    // Once, also for presses in a row (only the UI task calls this)
+    if !is_setup_network_closed_idle() {
+        return;
+    }
+    SETUP_NETWORK_CLOSED_IDLE.store(false, Ordering::Relaxed);
+    WIFI_NET_SIGNAL.signal(WifiNetEvent::StartProvisioning);
+    leds::set_pixels(LedPixels::DemoMode).await;
+}
+
+fn setup_network_idle_deadline() -> Instant {
+    Instant::from_secs(SETUP_NETWORK_ACTIVE_AT_SECS.load(Ordering::Relaxed) as u64)
+        + SETUP_NETWORK_IDLE_TIMEOUT
 }
 
 fn set_provisioning(provisioning: bool) {
@@ -315,7 +362,32 @@ async fn wifi_net_task(
     let mut failures = 0;
     let mut failures_with_network = 0;
     loop {
-        match WIFI_NET_SIGNAL.wait().await {
+        // While the setup network waits for someone to set the map up, it
+        // closes after a while without
+        let event = if is_setup_network_open() && is_provisioning() {
+            match select(
+                WIFI_NET_SIGNAL.wait(),
+                Timer::at(setup_network_idle_deadline()),
+            )
+            .await
+            {
+                Either::First(event) => event,
+                Either::Second(()) => {
+                    // The setup page may have made a request meanwhile, or
+                    // the station connected (no longer provisioning)
+                    if is_setup_network_open()
+                        && is_provisioning()
+                        && Instant::now() >= setup_network_idle_deadline()
+                    {
+                        close_idle_setup_network(controller).await;
+                    }
+                    continue;
+                }
+            }
+        } else {
+            WIFI_NET_SIGNAL.wait().await
+        };
+        match event {
             WifiNetEvent::StartProvisioning => start_setup_network(controller, ap_ssid).await,
             WifiNetEvent::FinishProvisioning => finish_setup_network(controller).await,
             WifiNetEvent::ConnectToAp => {
@@ -350,6 +422,7 @@ async fn start_setup_network(
     ap_ssid: &'static heapless::String<32>,
 ) {
     info!("Starting WiFi provisioning mode");
+    SETUP_NETWORK_CLOSED_IDLE.store(false, Ordering::Relaxed);
     set_provisioning(true);
     leds::set_status(LedStatus::Pairing);
 
@@ -363,6 +436,8 @@ async fn start_setup_network(
     let config = Config::AccessPointStation(StationConfig::default(), access_point_config(ap_ssid));
     for _ in 0..SETUP_NETWORK_ATTEMPTS {
         if set_config(&mut *controller.lock().await, &config) {
+            on_setup_network_activity();
+            SETUP_NETWORK_OPEN.store(true, Ordering::Relaxed);
             return;
         }
         Timer::after(SETUP_NETWORK_RETRY_DELAY).await;
@@ -390,6 +465,8 @@ fn set_config(controller: &mut WifiController<'static>, config: &Config) -> bool
 /// connected.
 async fn finish_setup_network(controller: &'static SharedWifiController) {
     info!("Finishing WiFi provisioning mode");
+    // Closed either way: by switching to station only, or by restarting as one
+    SETUP_NETWORK_OPEN.store(false, Ordering::Relaxed);
     {
         let controller = controller.lock().await;
         if controller.is_connected() && close_access_point(&controller).is_ok() {
@@ -408,6 +485,38 @@ async fn finish_setup_network(controller: &'static SharedWifiController) {
         &Config::Station(stored_station_config(&settings)),
     );
     connect_ap();
+}
+
+/// Closes the setup network after its idle timeout, stopping the WiFi: the map
+/// stays in setup mode without credentials (dark, the status LED steady blue),
+/// until setup mode is started again (any button pressed, which starts the
+/// WiFi again, or power cycle).
+async fn close_idle_setup_network(controller: &'static SharedWifiController) {
+    info!("Setup network idle for too long, closing it until setup mode is started again");
+    {
+        let _controller = controller.lock().await;
+        // SAFETY: Called with the controller locked. The driver's stop event
+        // updates the controller's state; without a mode, setting the config
+        // (when setup mode starts again) starts the driver again
+        let result = unsafe {
+            esp_wifi_stop();
+            esp_wifi_set_mode(wifi_mode_t_WIFI_MODE_NULL)
+        };
+        if result != 0 {
+            error!("Failed to stop the WiFi: {}", result);
+        }
+    }
+    SETUP_NETWORK_OPEN.store(false, Ordering::Relaxed);
+    // Like the light turned off: still on, a button press away from setup mode
+    leds::set_status(LedStatus::ToggleOff);
+    leds::set_pixels(LedPixels::FadeOut).await;
+    leds::wait_pixels_animation_complete().await;
+    // Unless setup mode was started again meanwhile (its demo mode stays)
+    if !WIFI_NET_SIGNAL.signaled() {
+        leds::set_pixels(LedPixels::Off).await;
+        // From now on, any button opens it again (see ui)
+        SETUP_NETWORK_CLOSED_IDLE.store(true, Ordering::Relaxed);
+    }
 }
 
 /// Switches from access point and station to station only, without stopping
@@ -515,6 +624,8 @@ async fn restart_wifi(controller: &'static SharedWifiController) {
     if result != 0 {
         error!("Failed to stop the WiFi: {}", result);
     }
+    // As station only: without the setup network, if open
+    SETUP_NETWORK_OPEN.store(false, Ordering::Relaxed);
     set_config(
         &mut controller,
         &Config::Station(stored_station_config(&settings)),

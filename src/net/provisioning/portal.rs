@@ -67,6 +67,8 @@ impl Handler for HttpHandler {
     {
         let headers = conn.headers()?;
         info!("HTTP request: {} {}", headers.method, headers.path);
+        // Someone is setting the map up: the setup network stays open
+        wifi_net::on_setup_network_activity();
         let method = headers.method;
         let (path, locale) = split_path_and_locale(headers.path);
 
