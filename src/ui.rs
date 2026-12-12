@@ -26,6 +26,15 @@ pub async fn handle_ui_forever() -> ! {
 
 async fn on_short_press(button: Button) {
     debug!("Short press detected on button: {:?}", button);
+    // Setup mode, dark after its network closed while idle: any button opens it
+    // again (not while testing the LEDs)
+    if wifi_net::is_setup_network_closed_idle()
+        && !app_settings::session::get_settings().await.test_mode_active
+    {
+        info!("UI: Reopening the setup network");
+        wifi_net::reopen_setup_network().await;
+        return;
+    }
     // Any button confirms a server command awaiting confirmation, and does
     // nothing else then
     if ws_client::confirm_command().await {
@@ -158,7 +167,8 @@ async fn toggle_test_mode() {
     let is_provisioned = app_settings::persist::get_settings()
         .await
         .has_credentials_and_is_claimed();
-    if !is_provisioned {
+    // Setup mode shows demo mode while its network is open (dark once closed)
+    if !is_provisioned && wifi_net::is_setup_network_open() {
         leds::set_pixels(LedPixels::DemoMode).await;
     }
 }

@@ -58,6 +58,16 @@ sequenceDiagram
 Starting setup mode erases the stored WiFi credentials, marks the map as not
 claimed, and closes the connection to the server.
 
+## When the setup network closes
+
+- **Setup done:** once the page received the map's answer (at most 5 seconds
+  after connecting).
+- **Idle for 15 minutes:** no request from the setup page for 15 minutes. The
+  map stops its WiFi and goes dark (status LED steady blue, as when the light
+  is turned off), still without credentials. Pressing any
+  button (or unplugging and plugging it back in) opens the setup network
+  again for another 15 minutes.
+
 ## Setup network
 
 | | |
@@ -66,6 +76,7 @@ claimed, and closes the connection to the server.
 | Security | Open (no password), see [Limitations](#limitations) |
 | Address | `192.168.4.1/24`, DHCP server for up to 4 clients |
 | Web server | HTTP on port 80, up to 4 connections at once |
+| Open for | Until set up, or 15 minutes without a request from the setup page |
 
 The map runs as access point and station at the same time: it keeps its own
 network up while it connects to the owner's WiFi, so the setup page can report
@@ -157,8 +168,9 @@ including the WiFi credentials.
 
 - **The setup network is open:** anyone in range during setup mode can join it
   and read the WiFi password from the unencrypted traffic, or submit their own
-  token first. Setup mode only runs when started (see above), and pressing the
-  middle button takes the map back.
+  token first. Setup mode only runs when started (see above), the network
+  closes after 15 minutes without use (any button opens it again), and
+  holding the middle button takes the map back.
 - **Possession is ownership:** whoever has the map can set it up for their
   account, like many smart-home devices. There's no activation lock.
 - **2.4 GHz networks only** (ESP32-C3).
