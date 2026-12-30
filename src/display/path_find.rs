@@ -131,17 +131,53 @@ impl<const MAX_OPEN: usize, const MAX_PATH: usize> PathFinder<MAX_OPEN, MAX_PATH
                 start_loc_idx,
                 goal_loc_idx,
                 None,
+                None,
                 line,
                 &mut self.path_buf,
             )?;
             return Ok(len);
         };
 
+        let first_try = self.find_through(start_loc_idx, via_loc_idx, goal_loc_idx, None, line);
+        if !matches!(first_try, Err(PathFindError::NoPathFound)) {
+            return first_try;
+        }
+        // Arriving at via on one track set can leave no way on to the goal
+        // (e.g. on U1 at Gleisdreieck for U2): via's track sets in turn
+        let via_sets = CONFIG.cfg.loc_pix_nodes[via_loc_idx as usize]
+            .edges
+            .iter()
+            .fold(0u8, |sets, edge| sets | 1 << track_set(edge.dir));
+        for set in (0..4).filter(|set| via_sets & 1 << set != 0) {
+            match self.find_through(start_loc_idx, via_loc_idx, goal_loc_idx, Some(set), line) {
+                Err(PathFindError::NoPathFound) => {}
+                result => return result,
+            }
+        }
+        first_try
+    }
+
+    // The path's length in path_buf, arriving at via on via_set if given
+    fn find_through(
+        &mut self,
+        start_loc_idx: u16,
+        via_loc_idx: u16,
+        goal_loc_idx: u16,
+        via_set: Option<u32>,
+        line: Option<u32>,
+    ) -> Result<usize, PathFindError> {
+        // To via only by the transit modes that also reach the goal (no U-Bahn
+        // to a station shared with an S-Bahn-only goal)
+        let goal_modes = CONFIG.cfg.loc_pix_nodes[goal_loc_idx as usize].modes;
         let (len_first, via_state) = find_segment(
             &mut self.search,
             start_loc_idx,
             via_loc_idx,
-            None,
+            Some(PathEndState {
+                dir: ANY_DIR,
+                modes: goal_modes,
+            }),
+            via_set,
             line,
             &mut self.path_buf,
         )?;
@@ -154,6 +190,7 @@ impl<const MAX_OPEN: usize, const MAX_PATH: usize> PathFinder<MAX_OPEN, MAX_PATH
             via_loc_idx,
             goal_loc_idx,
             Some(via_state),
+            None,
             line,
             &mut self.path_buf[len_first - 1..],
         )?;
@@ -183,6 +220,7 @@ fn find_segment<const MAX_OPEN: usize>(
     start_loc_idx: u16,
     goal_loc_idx: u16,
     start_state: Option<PathEndState>,
+    goal_set: Option<u32>,
     line: Option<u32>,
     path_buf: &mut [LocPixEdgeDirected],
 ) -> Result<(usize, PathEndState), PathFindError> {
@@ -265,6 +303,12 @@ fn find_segment<const MAX_OPEN: usize>(
                     continue;
                 }
                 if current.dir != ANY_DIR && !is_track_compatible(current.dir, edge.dir) {
+                    continue;
+                }
+                // Into the goal only on the track set asked for
+                if succ == goal_loc_idx as usize
+                    && goal_set.is_some_and(|set| track_set(succ_rev_dir) != set)
+                {
                     continue;
                 }
 
@@ -353,8 +397,12 @@ fn reverse_dirs(loc: &'static LocPixNode, from_loc_idx: u16) -> impl Iterator<It
 // No U-turn (outgoing direction differs from incoming), and no switch to
 // another track set
 fn is_track_compatible(incoming_dir: u16, outgoing_dir: u16) -> bool {
-    incoming_dir & outgoing_dir == 0
-        && incoming_dir.trailing_zeros() / 4 == outgoing_dir.trailing_zeros() / 4
+    incoming_dir & outgoing_dir == 0 && track_set(incoming_dir) == track_set(outgoing_dir)
+}
+
+// The track set of a direction: its group of 4 direction bits
+fn track_set(dir: u16) -> u32 {
+    dir.trailing_zeros() / 4
 }
 
 struct LocPixEdgeStep {
