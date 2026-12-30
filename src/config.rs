@@ -12,6 +12,7 @@ pub enum Product {
     Virt1_1_1,
     Bln1_2512_1,
     Bln2_2512_1,
+    Bln2_2612_1,
 }
 
 impl Product {
@@ -20,6 +21,7 @@ impl Product {
             Product::Virt1_1_1 => "virt-1-1",
             Product::Bln1_2512_1 => "bln1-2512-1",
             Product::Bln2_2512_1 => "bln2-2512-1",
+            Product::Bln2_2612_1 => "bln2-2612-1",
         }
     }
 
@@ -28,6 +30,7 @@ impl Product {
             Product::Virt1_1_1 => "Virtual",
             Product::Bln1_2512_1 => "Berlin Rapid Transit Lightmap",
             Product::Bln2_2512_1 => "Berlin Rapid Transit Lightmap XL",
+            Product::Bln2_2612_1 => "Berlin Rapid Transit Lightmap XL",
         }
     }
 }

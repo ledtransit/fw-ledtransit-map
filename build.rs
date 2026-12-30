@@ -1,7 +1,7 @@
 use std::env;
 
 const PROD_VIRTUAL: &str = "virt1-1-1";
-const PROD_LIST: &[&str] = &[PROD_VIRTUAL, "bln1-2512-1", "bln2-2512-1"];
+const PROD_LIST: &[&str] = &[PROD_VIRTUAL, "bln1-2512-1", "bln2-2512-1", "bln2-2612-1"];
 
 const TARGET: &str = "riscv32imc-unknown-none-elf";
 

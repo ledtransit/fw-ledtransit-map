@@ -11,6 +11,7 @@ const SELECTED_PRODUCT_FILE: &str = ".selected-product";
 pub enum ProductId {
     Bln1_2512_1,
     Bln2_2512_1,
+    Bln2_2612_1,
 }
 
 impl ProductId {
@@ -18,6 +19,7 @@ impl ProductId {
         match self {
             ProductId::Bln1_2512_1 => "bln1-2512-1",
             ProductId::Bln2_2512_1 => "bln2-2512-1",
+            ProductId::Bln2_2612_1 => "bln2-2612-1",
         }
     }
 

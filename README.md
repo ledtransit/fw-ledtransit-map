@@ -205,6 +205,7 @@ A factory reset can also be started from the app, confirmed with a button press 
 
 | Product     | Model                             | Year | Status                                                                                     | MCU      |
 | ----------- | --------------------------------- | ---- | ------------------------------------------------------------------------------------------ | -------- |
+| bln2-2612-1 | Berlin Rapid Transit Lightmap XL  | 2026 | Upcoming                                                                                   | ESP32-C3 |
 | bln2-2512-1 | Berlin Rapid Transit Lightmap XL  | 2026 | [Available for purchase](https://ledtransit.com/products/berlin-s-und-u-bahn-livekarte-xl) | ESP32-C3 |
 | bln1-2512-1 | Berlin Rapid Transit Lightmap     | 2025 | [Available for purchase](https://ledtransit.com/products/berlin-s-und-u-bahn-livekarte)    | ESP32-C3 |
 | bln1-2412-1 | Berlin Rapid Transit Lightmap Dev | 2024 | Internal, not supported by this firmware                                                   | ESP32-C3 |
