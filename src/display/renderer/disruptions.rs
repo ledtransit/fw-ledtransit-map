@@ -7,7 +7,7 @@ use smart_leds::colors::BLACK;
 use super::{color::full_color, is_line_enabled, line_config, stop_location};
 use crate::{
     config::CONFIG,
-    display::path_find::PathFinder,
+    display::path_find::{PathFinder, line_mask},
     net::ws_client::client_proto::{DeviceConfig, DisruptionFilter, DisruptionType, Line},
     store::{
         app_settings,
@@ -141,6 +141,7 @@ fn render_disruption(
         "VIA",
     )?;
 
+    let line = line_mask(&line.name);
     let pixels = match to_loc_id {
         // Between two stops
         Some(to_loc_id) => section_pixels(
@@ -149,6 +150,7 @@ fn render_disruption(
             from_loc_id,
             via_loc_id,
             to_loc_id,
+            line,
             disruption.bidirectional,
         )?,
         // At one stop, in a direction
@@ -157,6 +159,7 @@ fn render_disruption(
             path_finder,
             stop_locations,
             from_loc_id,
+            line,
             disruption.direction_hint_from_stop_id,
             disruption.direction_hint_to_stop_id,
         )?],
@@ -217,10 +220,11 @@ fn section_pixels(
     from_loc_id: u16,
     via_loc_id: Option<u16>,
     to_loc_id: u16,
+    line: u32,
     is_bidirectional: bool,
 ) -> Option<Vec<u16>> {
     let (from_coord, to_coord) = (loc_coord(from_loc_id), loc_coord(to_loc_id));
-    let mut pixels: Vec<u16> = match path_finder.find(from_loc_id, via_loc_id, to_loc_id) {
+    let mut pixels: Vec<u16> = match path_finder.find(from_loc_id, via_loc_id, to_loc_id, line) {
         Ok(path) => path.iter().map(|edge| edge.from_pix).collect(),
         Err(e) => {
             trace::err!(
@@ -241,7 +245,7 @@ fn section_pixels(
         return Some(pixels);
     }
 
-    match path_finder.find(to_loc_id, via_loc_id, from_loc_id) {
+    match path_finder.find(to_loc_id, via_loc_id, from_loc_id, line) {
         Ok(path) => {
             for edge in path {
                 if !pixels.contains(&edge.from_pix) {
@@ -273,6 +277,7 @@ fn direction_pixel(
     path_finder: &mut DisruptionPathFinder,
     stop_locations: &[NonMax<u16>],
     from_loc_id: u16,
+    line: u32,
     direction_hint_from_stop_id: Option<u16>,
     direction_hint_to_stop_id: Option<u16>,
 ) -> Option<u16> {
@@ -299,7 +304,7 @@ fn direction_pixel(
     } else {
         (hint_loc_id, from_loc_id)
     };
-    match path_finder.find(path_from_loc_id, None, path_to_loc_id) {
+    match path_finder.find(path_from_loc_id, None, path_to_loc_id, line) {
         Ok(path) => Some(path[0].from_pix),
         Err(e) => {
             let (from_coord, to_coord) = (loc_coord(path_from_loc_id), loc_coord(path_to_loc_id));

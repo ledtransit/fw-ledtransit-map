@@ -12,7 +12,7 @@ use super::{
 };
 use crate::{
     config::CONFIG,
-    display::path_find::{PathFindError, PathFinder},
+    display::path_find::{PathFindError, PathFinder, line_mask},
     net::ws_client::client_proto::{ColorMode, DeviceConfig, Line, RealtimeFilter, VehicleFilter},
     profiling,
     store::{
@@ -408,7 +408,14 @@ fn render_vehicle(
         return None;
     };
 
-    let pixel = match vehicle_pixel(path_finder, from_loc_id, to_loc_id, position.coord, style) {
+    let pixel = match vehicle_pixel(
+        path_finder,
+        from_loc_id,
+        to_loc_id,
+        line_mask(&line.name),
+        position.coord,
+        style,
+    ) {
         Ok(pixel) => pixel?,
         Err(e) => {
             trace::err!(
@@ -471,10 +478,11 @@ fn vehicle_pixel(
     path_finder: &mut PathFinder<MAX_OPEN_NODES, MAX_PATH_LEN>,
     from_loc_id: u16,
     to_loc_id: u16,
+    line: u32,
     coord: Coord,
     style: &VehicleStyle,
 ) -> Result<Option<u16>, PathFindError> {
-    let path = path_finder.find(from_loc_id, None, to_loc_id)?;
+    let path = path_finder.find(from_loc_id, None, to_loc_id, line)?;
     let loc_nodes = CONFIG.cfg.loc_pix_nodes;
     let within_distance_only = style.config.vehicle_filter == VehicleFilter::WithinDistance as i32;
     let closest = path

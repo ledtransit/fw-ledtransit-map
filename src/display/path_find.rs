@@ -1,9 +1,10 @@
 // Paths over the map's pixel locations along the tracks (A*), honoring
-// transit modes and track directions (no U-turns, no switching track sets)
+// transit modes, track directions (no U-turns, no switching track sets) and
+// the lines edges are named for (see LocPixEdge::lines)
 use esp_hal::rng::Rng;
 
 use crate::{
-    config::{CONFIG, LocPixNode},
+    config::{CONFIG, LocPixEdge, LocPixNode},
     util::NonMax,
 };
 
@@ -93,14 +94,34 @@ impl<const MAX_OPEN: usize, const MAX_PATH: usize> PathFinder<MAX_OPEN, MAX_PATH
         }
     }
 
-    /// The shortest path from start to goal, through via if given. Each entry
-    /// is a location with the pixel the path leaves it at (the goal: arrives).
+    /// The shortest path from start to goal, through via if given, on the
+    /// edges for the line (a line_mask), else (e.g. on a diversion) on any.
+    /// Each entry is a location with the pixel the path leaves it at (the
+    /// goal: arrives).
     pub fn find(
         &mut self,
         start_loc_idx: u16,
         via_loc_idx: Option<u16>,
         goal_loc_idx: u16,
+        line: u32,
     ) -> Result<&[LocPixEdgeDirected], PathFindError> {
+        let len = match self.find_on(start_loc_idx, via_loc_idx, goal_loc_idx, Some(line)) {
+            Err(_) if !CONFIG.cfg.line_names.is_empty() => {
+                self.find_on(start_loc_idx, via_loc_idx, goal_loc_idx, None)?
+            }
+            result => result?,
+        };
+        Ok(&self.path_buf[..len])
+    }
+
+    // The path's length in path_buf; on any edge without line
+    fn find_on(
+        &mut self,
+        start_loc_idx: u16,
+        via_loc_idx: Option<u16>,
+        goal_loc_idx: u16,
+        line: Option<u32>,
+    ) -> Result<usize, PathFindError> {
         // Via location is only meaningful if it is distinct from start and goal
         let Some(via_loc_idx) =
             via_loc_idx.filter(|&via| via != start_loc_idx && via != goal_loc_idx)
@@ -110,9 +131,10 @@ impl<const MAX_OPEN: usize, const MAX_PATH: usize> PathFinder<MAX_OPEN, MAX_PATH
                 start_loc_idx,
                 goal_loc_idx,
                 None,
+                line,
                 &mut self.path_buf,
             )?;
-            return Ok(&self.path_buf[..len]);
+            return Ok(len);
         };
 
         let (len_first, via_state) = find_segment(
@@ -120,6 +142,7 @@ impl<const MAX_OPEN: usize, const MAX_PATH: usize> PathFinder<MAX_OPEN, MAX_PATH
             start_loc_idx,
             via_loc_idx,
             None,
+            line,
             &mut self.path_buf,
         )?;
 
@@ -131,11 +154,28 @@ impl<const MAX_OPEN: usize, const MAX_PATH: usize> PathFinder<MAX_OPEN, MAX_PATH
             via_loc_idx,
             goal_loc_idx,
             Some(via_state),
+            line,
             &mut self.path_buf[len_first - 1..],
         )?;
 
-        Ok(&self.path_buf[..len_first - 1 + len_second])
+        Ok(len_first - 1 + len_second)
     }
+}
+
+/// The bit of the line among the lines edges are named for, 0 if none.
+/// Names compare without spaces and case ("S 75" is "S75").
+pub fn line_mask(name: &str) -> u32 {
+    fn normalized(name: &str) -> impl Iterator<Item = u8> + '_ {
+        name.bytes()
+            .filter(|&byte| byte != b' ')
+            .map(|byte| byte.to_ascii_uppercase())
+    }
+    CONFIG
+        .cfg
+        .line_names
+        .iter()
+        .position(|line_name| normalized(line_name).eq(normalized(name)))
+        .map_or(0, |idx| 1 << idx)
 }
 
 fn find_segment<const MAX_OPEN: usize>(
@@ -143,6 +183,7 @@ fn find_segment<const MAX_OPEN: usize>(
     start_loc_idx: u16,
     goal_loc_idx: u16,
     start_state: Option<PathEndState>,
+    line: Option<u32>,
     path_buf: &mut [LocPixEdgeDirected],
 ) -> Result<(usize, PathEndState), PathFindError> {
     let loc_nodes = CONFIG.cfg.loc_pix_nodes;
@@ -193,7 +234,24 @@ fn find_segment<const MAX_OPEN: usize>(
         closed_set[cur_idx].dir |= current.dir;
 
         let cur_loc = &loc_nodes[cur_idx];
+        // The pixel the location was entered at (none at the start)
+        let entered_at = came_from[cur_idx].loc_idx.as_option().map(|prev_idx| {
+            loc_nodes[prev_idx as usize].edges[came_from[cur_idx].edge_idx as usize].to_pix
+        });
         for (edge_idx, edge) in cur_loc.edges.iter().enumerate() {
+            // Where an edge to the same location names the line, its trains
+            // only take the edges naming it there, other trains those naming none
+            let takes_edge = line.is_none_or(|line| {
+                let named = |e: &LocPixEdge| e.to_loc == edge.to_loc && e.lines & line != 0;
+                if cur_loc.edges.iter().any(named) {
+                    named(edge)
+                } else {
+                    edge.lines == 0
+                }
+            });
+            if !takes_edge {
+                continue;
+            }
             let succ = edge.to_loc as usize;
             let succ_loc = &loc_nodes[succ];
 
@@ -210,15 +268,21 @@ fn find_segment<const MAX_OPEN: usize>(
                     continue;
                 }
 
-                // Manhattan distances: step cost, and heuristic to the goal
+                // Manhattan distances: step cost, and heuristic to the goal.
+                // Leaving on another pixel than entered at costs 1 more: of
+                // parallel edges, the one staying in the arrival's LED group
                 let step_cost = (cur_loc.lat_e7 as i64 - succ_loc.lat_e7 as i64).abs()
-                    + (cur_loc.lng_e7 as i64 - succ_loc.lng_e7 as i64).abs();
+                    + (cur_loc.lng_e7 as i64 - succ_loc.lng_e7 as i64).abs()
+                    + i64::from(entered_at.is_some_and(|pix| pix != edge.from_pix));
                 let tentative_g = g_score[cur_idx] + step_cost;
-                came_from[succ] = CameFromLocNode {
-                    loc_idx: NonMax::new(cur_idx as u16).unwrap(),
-                    edge_idx: edge_idx as u8,
-                };
-                g_score[succ] = tentative_g;
+                // The shortest way in: of equally short ones, the first listed
+                if tentative_g < g_score[succ] {
+                    came_from[succ] = CameFromLocNode {
+                        loc_idx: NonMax::new(cur_idx as u16).unwrap(),
+                        edge_idx: edge_idx as u8,
+                    };
+                    g_score[succ] = tentative_g;
+                }
                 let h = (succ_loc.lat_e7 as i64 - goal_loc.lat_e7 as i64).abs()
                     + (succ_loc.lng_e7 as i64 - goal_loc.lng_e7 as i64).abs();
 
