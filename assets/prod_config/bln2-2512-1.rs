@@ -2369,13 +2369,14 @@ pub const LOC_GEO_KD_TREE: [LocGeoKdNode; 322] = [
         loc: 131,
     },
 ];
+pub const LINE_NAMES: &[&str] = &["U8"];
 pub const LOC_PIX_NODES: [LocPixNode; 322] = [
     LocPixNode { // idx: 0
         lat_e7: 523914430,
         lng_e7: 130671600,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 1, from_pix: 1, to_pix: 3, dir: 0x0001 },
+            LocPixEdge { to_loc: 1, from_pix: 1, to_pix: 3, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 1
@@ -2383,8 +2384,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 130946310,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 2, from_pix: 3, to_pix: 5, dir: 0x0001 },
-            LocPixEdge { to_loc: 0, from_pix: 2, to_pix: 0, dir: 0x0002 },
+            LocPixEdge { to_loc: 2, from_pix: 3, to_pix: 5, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 0, from_pix: 2, to_pix: 0, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 2
@@ -2392,8 +2393,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 131288080,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 3, from_pix: 5, to_pix: 7, dir: 0x0001 },
-            LocPixEdge { to_loc: 1, from_pix: 4, to_pix: 2, dir: 0x0002 },
+            LocPixEdge { to_loc: 3, from_pix: 5, to_pix: 7, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 1, from_pix: 4, to_pix: 2, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 3
@@ -2401,8 +2402,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 131789320,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 4, from_pix: 7, to_pix: 9, dir: 0x0001 },
-            LocPixEdge { to_loc: 2, from_pix: 6, to_pix: 4, dir: 0x0002 },
+            LocPixEdge { to_loc: 4, from_pix: 7, to_pix: 9, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 2, from_pix: 6, to_pix: 4, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 4
@@ -2410,9 +2411,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 131932970,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 5, from_pix: 9, to_pix: 11, dir: 0x0001 },
-            LocPixEdge { to_loc: 3, from_pix: 8, to_pix: 6, dir: 0x0002 },
-            LocPixEdge { to_loc: 204, from_pix: 9, to_pix: 426, dir: 0x0001 },
+            LocPixEdge { to_loc: 5, from_pix: 9, to_pix: 11, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 3, from_pix: 8, to_pix: 6, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 204, from_pix: 9, to_pix: 426, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 5
@@ -2420,8 +2421,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132139900,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 6, from_pix: 11, to_pix: 13, dir: 0x0001 },
-            LocPixEdge { to_loc: 4, from_pix: 10, to_pix: 8, dir: 0x0002 },
+            LocPixEdge { to_loc: 6, from_pix: 11, to_pix: 13, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 4, from_pix: 10, to_pix: 8, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 6
@@ -2429,8 +2430,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132320590,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 7, from_pix: 13, to_pix: 15, dir: 0x0001 },
-            LocPixEdge { to_loc: 5, from_pix: 12, to_pix: 10, dir: 0x0002 },
+            LocPixEdge { to_loc: 7, from_pix: 13, to_pix: 15, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 5, from_pix: 12, to_pix: 10, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 7
@@ -2438,8 +2439,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132592240,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 8, from_pix: 15, to_pix: 17, dir: 0x0001 },
-            LocPixEdge { to_loc: 6, from_pix: 14, to_pix: 12, dir: 0x0002 },
+            LocPixEdge { to_loc: 8, from_pix: 15, to_pix: 17, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 6, from_pix: 14, to_pix: 12, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 8
@@ -2447,8 +2448,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132734990,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 9, from_pix: 17, to_pix: 19, dir: 0x0001 },
-            LocPixEdge { to_loc: 7, from_pix: 16, to_pix: 14, dir: 0x0002 },
+            LocPixEdge { to_loc: 9, from_pix: 17, to_pix: 19, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 7, from_pix: 16, to_pix: 14, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 9
@@ -2456,8 +2457,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132941380,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 10, from_pix: 19, to_pix: 21, dir: 0x0001 },
-            LocPixEdge { to_loc: 8, from_pix: 18, to_pix: 16, dir: 0x0002 },
+            LocPixEdge { to_loc: 10, from_pix: 19, to_pix: 21, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 8, from_pix: 18, to_pix: 16, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 10
@@ -2465,8 +2466,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133060400,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 11, from_pix: 21, to_pix: 23, dir: 0x0001 },
-            LocPixEdge { to_loc: 9, from_pix: 20, to_pix: 18, dir: 0x0002 },
+            LocPixEdge { to_loc: 11, from_pix: 21, to_pix: 23, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 9, from_pix: 20, to_pix: 18, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 11
@@ -2474,9 +2475,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133221480,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 12, from_pix: 23, to_pix: 27, dir: 0x0001 },
-            LocPixEdge { to_loc: 10, from_pix: 22, to_pix: 20, dir: 0x0002 },
-            LocPixEdge { to_loc: 318, from_pix: 25, to_pix: 456, dir: 0x0010 },
+            LocPixEdge { to_loc: 12, from_pix: 23, to_pix: 27, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 10, from_pix: 22, to_pix: 20, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 318, from_pix: 25, to_pix: 456, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 12
@@ -2484,8 +2485,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133324140,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 13, from_pix: 27, to_pix: 29, dir: 0x0001 },
-            LocPixEdge { to_loc: 11, from_pix: 26, to_pix: 22, dir: 0x0002 },
+            LocPixEdge { to_loc: 13, from_pix: 27, to_pix: 29, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 11, from_pix: 26, to_pix: 22, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 13
@@ -2493,8 +2494,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133405940,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 14, from_pix: 29, to_pix: 473, dir: 0x0001 },
-            LocPixEdge { to_loc: 12, from_pix: 28, to_pix: 26, dir: 0x0002 },
+            LocPixEdge { to_loc: 14, from_pix: 29, to_pix: 473, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 12, from_pix: 28, to_pix: 26, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 14
@@ -2502,10 +2503,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133528470,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 222, from_pix: 473, to_pix: 475, dir: 0x0001 },
-            LocPixEdge { to_loc: 13, from_pix: 472, to_pix: 28, dir: 0x0002 },
-            LocPixEdge { to_loc: 15, from_pix: 31, to_pix: 33, dir: 0x0010 },
-            LocPixEdge { to_loc: 217, from_pix: 30, to_pix: 458, dir: 0x0020 },
+            LocPixEdge { to_loc: 222, from_pix: 473, to_pix: 475, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 13, from_pix: 472, to_pix: 28, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 15, from_pix: 31, to_pix: 33, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 217, from_pix: 30, to_pix: 458, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 15
@@ -2513,10 +2514,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133655480,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 16, from_pix: 480, to_pix: 35, dir: 0x0001 },
-            LocPixEdge { to_loc: 224, from_pix: 481, to_pix: 483, dir: 0x0002 },
-            LocPixEdge { to_loc: 30, from_pix: 33, to_pix: 63, dir: 0x0010 },
-            LocPixEdge { to_loc: 14, from_pix: 32, to_pix: 30, dir: 0x0020 },
+            LocPixEdge { to_loc: 16, from_pix: 480, to_pix: 35, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 224, from_pix: 481, to_pix: 483, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 30, from_pix: 33, to_pix: 63, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 14, from_pix: 32, to_pix: 30, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 16
@@ -2524,9 +2525,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133560290,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 17, from_pix: 35, to_pix: 37, dir: 0x0001 },
-            LocPixEdge { to_loc: 23, from_pix: 35, to_pix: 49, dir: 0x0001 },
-            LocPixEdge { to_loc: 15, from_pix: 34, to_pix: 481, dir: 0x0002 },
+            LocPixEdge { to_loc: 17, from_pix: 35, to_pix: 37, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 23, from_pix: 35, to_pix: 49, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 15, from_pix: 34, to_pix: 481, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 17
@@ -2534,8 +2535,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133540780,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 18, from_pix: 37, to_pix: 39, dir: 0x0001 },
-            LocPixEdge { to_loc: 16, from_pix: 36, to_pix: 34, dir: 0x0002 },
+            LocPixEdge { to_loc: 18, from_pix: 37, to_pix: 39, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 16, from_pix: 36, to_pix: 34, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 18
@@ -2543,8 +2544,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133427610,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 19, from_pix: 39, to_pix: 41, dir: 0x0001 },
-            LocPixEdge { to_loc: 17, from_pix: 38, to_pix: 36, dir: 0x0002 },
+            LocPixEdge { to_loc: 19, from_pix: 39, to_pix: 41, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 17, from_pix: 38, to_pix: 36, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 19
@@ -2552,8 +2553,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133277490,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 20, from_pix: 41, to_pix: 43, dir: 0x0001 },
-            LocPixEdge { to_loc: 18, from_pix: 40, to_pix: 38, dir: 0x0002 },
+            LocPixEdge { to_loc: 20, from_pix: 41, to_pix: 43, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 18, from_pix: 40, to_pix: 38, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 20
@@ -2561,8 +2562,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133138690,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 21, from_pix: 43, to_pix: 45, dir: 0x0001 },
-            LocPixEdge { to_loc: 19, from_pix: 42, to_pix: 40, dir: 0x0002 },
+            LocPixEdge { to_loc: 21, from_pix: 43, to_pix: 45, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 19, from_pix: 42, to_pix: 40, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 21
@@ -2570,8 +2571,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133086650,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 22, from_pix: 45, to_pix: 47, dir: 0x0001 },
-            LocPixEdge { to_loc: 20, from_pix: 44, to_pix: 42, dir: 0x0002 },
+            LocPixEdge { to_loc: 22, from_pix: 45, to_pix: 47, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 20, from_pix: 44, to_pix: 42, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 22
@@ -2579,7 +2580,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132760250,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 21, from_pix: 46, to_pix: 44, dir: 0x0001 },
+            LocPixEdge { to_loc: 21, from_pix: 46, to_pix: 44, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 23
@@ -2587,8 +2588,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133611799,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 24, from_pix: 49, to_pix: 51, dir: 0x0001 },
-            LocPixEdge { to_loc: 16, from_pix: 48, to_pix: 34, dir: 0x0002 },
+            LocPixEdge { to_loc: 24, from_pix: 49, to_pix: 51, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 16, from_pix: 48, to_pix: 34, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 24
@@ -2596,8 +2597,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133750230,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 25, from_pix: 51, to_pix: 53, dir: 0x0001 },
-            LocPixEdge { to_loc: 23, from_pix: 50, to_pix: 48, dir: 0x0002 },
+            LocPixEdge { to_loc: 25, from_pix: 51, to_pix: 53, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 23, from_pix: 50, to_pix: 48, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 25
@@ -2605,8 +2606,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133824660,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 26, from_pix: 53, to_pix: 55, dir: 0x0001 },
-            LocPixEdge { to_loc: 24, from_pix: 52, to_pix: 50, dir: 0x0002 },
+            LocPixEdge { to_loc: 26, from_pix: 53, to_pix: 55, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 24, from_pix: 52, to_pix: 50, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 26
@@ -2614,8 +2615,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133894330,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 27, from_pix: 55, to_pix: 57, dir: 0x0001 },
-            LocPixEdge { to_loc: 25, from_pix: 54, to_pix: 52, dir: 0x0002 },
+            LocPixEdge { to_loc: 27, from_pix: 55, to_pix: 57, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 25, from_pix: 54, to_pix: 52, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 27
@@ -2623,8 +2624,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133964079,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 28, from_pix: 57, to_pix: 59, dir: 0x0001 },
-            LocPixEdge { to_loc: 26, from_pix: 56, to_pix: 54, dir: 0x0002 },
+            LocPixEdge { to_loc: 28, from_pix: 57, to_pix: 59, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 26, from_pix: 56, to_pix: 54, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 28
@@ -2632,8 +2633,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134087770,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 29, from_pix: 59, to_pix: 61, dir: 0x0001 },
-            LocPixEdge { to_loc: 27, from_pix: 58, to_pix: 56, dir: 0x0002 },
+            LocPixEdge { to_loc: 29, from_pix: 59, to_pix: 61, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 27, from_pix: 58, to_pix: 56, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 29
@@ -2641,7 +2642,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134159060,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 28, from_pix: 60, to_pix: 58, dir: 0x0001 },
+            LocPixEdge { to_loc: 28, from_pix: 60, to_pix: 58, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 30
@@ -2649,10 +2650,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133859000,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 36, from_pix: 63, to_pix: 75, dir: 0x0001 },
-            LocPixEdge { to_loc: 15, from_pix: 62, to_pix: 32, dir: 0x0002 },
-            LocPixEdge { to_loc: 31, from_pix: 495, to_pix: 65, dir: 0x0010 },
-            LocPixEdge { to_loc: 228, from_pix: 494, to_pix: 492, dir: 0x0020 },
+            LocPixEdge { to_loc: 36, from_pix: 63, to_pix: 75, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 15, from_pix: 62, to_pix: 32, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 31, from_pix: 495, to_pix: 65, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 228, from_pix: 494, to_pix: 492, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 31
@@ -2660,8 +2661,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133857920,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 32, from_pix: 65, to_pix: 67, dir: 0x0001 },
-            LocPixEdge { to_loc: 30, from_pix: 64, to_pix: 494, dir: 0x0002 },
+            LocPixEdge { to_loc: 32, from_pix: 65, to_pix: 67, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 30, from_pix: 64, to_pix: 494, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 32
@@ -2669,8 +2670,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133849020,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 33, from_pix: 67, to_pix: 69, dir: 0x0001 },
-            LocPixEdge { to_loc: 31, from_pix: 66, to_pix: 64, dir: 0x0002 },
+            LocPixEdge { to_loc: 33, from_pix: 67, to_pix: 69, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 31, from_pix: 66, to_pix: 64, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 33
@@ -2678,8 +2679,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133847670,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 34, from_pix: 69, to_pix: 71, dir: 0x0001 },
-            LocPixEdge { to_loc: 32, from_pix: 68, to_pix: 66, dir: 0x0002 },
+            LocPixEdge { to_loc: 34, from_pix: 69, to_pix: 71, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 32, from_pix: 68, to_pix: 66, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 34
@@ -2687,8 +2688,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133857470,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 35, from_pix: 71, to_pix: 73, dir: 0x0001 },
-            LocPixEdge { to_loc: 33, from_pix: 70, to_pix: 68, dir: 0x0002 },
+            LocPixEdge { to_loc: 35, from_pix: 71, to_pix: 73, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 33, from_pix: 70, to_pix: 68, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 35
@@ -2696,7 +2697,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133879220,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 34, from_pix: 72, to_pix: 70, dir: 0x0001 },
+            LocPixEdge { to_loc: 34, from_pix: 72, to_pix: 70, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 36
@@ -2704,9 +2705,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134312950,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 37, from_pix: 75, to_pix: 77, dir: 0x0001 },
-            LocPixEdge { to_loc: 30, from_pix: 74, to_pix: 62, dir: 0x0002 },
-            LocPixEdge { to_loc: 321, from_pix: 506, to_pix: 504, dir: 0x0010 },
+            LocPixEdge { to_loc: 37, from_pix: 75, to_pix: 77, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 30, from_pix: 74, to_pix: 62, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 321, from_pix: 506, to_pix: 504, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 37
@@ -2714,11 +2715,11 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134420110,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 65, from_pix: 77, to_pix: 133, dir: 0x0001 },
-            LocPixEdge { to_loc: 36, from_pix: 76, to_pix: 74, dir: 0x0002 },
-            LocPixEdge { to_loc: 47, from_pix: 77, to_pix: 97, dir: 0x0001 },
-            LocPixEdge { to_loc: 38, from_pix: 508, to_pix: 79, dir: 0x0010 },
-            LocPixEdge { to_loc: 233, from_pix: 509, to_pix: 511, dir: 0x0020 },
+            LocPixEdge { to_loc: 65, from_pix: 77, to_pix: 133, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 36, from_pix: 76, to_pix: 74, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 47, from_pix: 77, to_pix: 97, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 38, from_pix: 508, to_pix: 79, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 233, from_pix: 509, to_pix: 511, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 38
@@ -2726,8 +2727,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134448240,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 39, from_pix: 79, to_pix: 81, dir: 0x0001 },
-            LocPixEdge { to_loc: 37, from_pix: 78, to_pix: 509, dir: 0x0002 },
+            LocPixEdge { to_loc: 39, from_pix: 79, to_pix: 81, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 37, from_pix: 78, to_pix: 509, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 39
@@ -2735,8 +2736,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134489770,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 40, from_pix: 81, to_pix: 83, dir: 0x0001 },
-            LocPixEdge { to_loc: 38, from_pix: 80, to_pix: 78, dir: 0x0002 },
+            LocPixEdge { to_loc: 40, from_pix: 81, to_pix: 83, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 38, from_pix: 80, to_pix: 78, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 40
@@ -2744,8 +2745,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134499660,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 41, from_pix: 83, to_pix: 85, dir: 0x0001 },
-            LocPixEdge { to_loc: 39, from_pix: 82, to_pix: 80, dir: 0x0002 },
+            LocPixEdge { to_loc: 41, from_pix: 83, to_pix: 85, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 39, from_pix: 82, to_pix: 80, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 41
@@ -2753,8 +2754,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134476650,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 42, from_pix: 85, to_pix: 87, dir: 0x0001 },
-            LocPixEdge { to_loc: 40, from_pix: 84, to_pix: 82, dir: 0x0002 },
+            LocPixEdge { to_loc: 42, from_pix: 85, to_pix: 87, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 40, from_pix: 84, to_pix: 82, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 42
@@ -2762,8 +2763,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134538490,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 43, from_pix: 87, to_pix: 89, dir: 0x0001 },
-            LocPixEdge { to_loc: 41, from_pix: 86, to_pix: 84, dir: 0x0002 },
+            LocPixEdge { to_loc: 43, from_pix: 87, to_pix: 89, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 41, from_pix: 86, to_pix: 84, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 43
@@ -2771,8 +2772,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134631080,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 44, from_pix: 89, to_pix: 91, dir: 0x0001 },
-            LocPixEdge { to_loc: 42, from_pix: 88, to_pix: 86, dir: 0x0002 },
+            LocPixEdge { to_loc: 44, from_pix: 89, to_pix: 91, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 42, from_pix: 88, to_pix: 86, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 44
@@ -2780,8 +2781,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134748210,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 45, from_pix: 91, to_pix: 93, dir: 0x0001 },
-            LocPixEdge { to_loc: 43, from_pix: 90, to_pix: 88, dir: 0x0002 },
+            LocPixEdge { to_loc: 45, from_pix: 91, to_pix: 93, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 43, from_pix: 90, to_pix: 88, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 45
@@ -2789,8 +2790,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134843680,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 46, from_pix: 93, to_pix: 95, dir: 0x0001 },
-            LocPixEdge { to_loc: 44, from_pix: 92, to_pix: 90, dir: 0x0002 },
+            LocPixEdge { to_loc: 46, from_pix: 93, to_pix: 95, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 44, from_pix: 92, to_pix: 90, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 46
@@ -2798,7 +2799,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134965300,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 45, from_pix: 94, to_pix: 92, dir: 0x0001 },
+            LocPixEdge { to_loc: 45, from_pix: 94, to_pix: 92, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 47
@@ -2806,8 +2807,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134675310,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 48, from_pix: 97, to_pix: 99, dir: 0x0001 },
-            LocPixEdge { to_loc: 37, from_pix: 96, to_pix: 76, dir: 0x0002 },
+            LocPixEdge { to_loc: 48, from_pix: 97, to_pix: 99, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 37, from_pix: 96, to_pix: 76, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 48
@@ -2815,9 +2816,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134895010,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 49, from_pix: 99, to_pix: 101, dir: 0x0001 },
-            LocPixEdge { to_loc: 47, from_pix: 98, to_pix: 96, dir: 0x0002 },
-            LocPixEdge { to_loc: 64, from_pix: 98, to_pix: 131, dir: 0x0002 },
+            LocPixEdge { to_loc: 49, from_pix: 99, to_pix: 101, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 47, from_pix: 98, to_pix: 96, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 64, from_pix: 98, to_pix: 131, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 49
@@ -2825,9 +2826,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135101490,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 50, from_pix: 101, to_pix: 103, dir: 0x0001 },
-            LocPixEdge { to_loc: 48, from_pix: 100, to_pix: 98, dir: 0x0002 },
-            LocPixEdge { to_loc: 62, from_pix: 101, to_pix: 127, dir: 0x0001 },
+            LocPixEdge { to_loc: 50, from_pix: 101, to_pix: 103, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 48, from_pix: 100, to_pix: 98, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 62, from_pix: 101, to_pix: 127, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 50
@@ -2835,8 +2836,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135240280,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 51, from_pix: 103, to_pix: 105, dir: 0x0001 },
-            LocPixEdge { to_loc: 49, from_pix: 102, to_pix: 100, dir: 0x0002 },
+            LocPixEdge { to_loc: 51, from_pix: 103, to_pix: 105, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 49, from_pix: 102, to_pix: 100, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 51
@@ -2844,9 +2845,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135405500,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 52, from_pix: 105, to_pix: 107, dir: 0x0001 },
-            LocPixEdge { to_loc: 50, from_pix: 104, to_pix: 102, dir: 0x0002 },
-            LocPixEdge { to_loc: 57, from_pix: 105, to_pix: 117, dir: 0x0001 },
+            LocPixEdge { to_loc: 52, from_pix: 105, to_pix: 107, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 50, from_pix: 104, to_pix: 102, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 57, from_pix: 105, to_pix: 117, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 52
@@ -2854,8 +2855,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135595980,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 53, from_pix: 107, to_pix: 109, dir: 0x0001 },
-            LocPixEdge { to_loc: 51, from_pix: 106, to_pix: 104, dir: 0x0002 },
+            LocPixEdge { to_loc: 53, from_pix: 107, to_pix: 109, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 51, from_pix: 106, to_pix: 104, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 53
@@ -2863,8 +2864,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135432200,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 54, from_pix: 109, to_pix: 111, dir: 0x0001 },
-            LocPixEdge { to_loc: 52, from_pix: 108, to_pix: 106, dir: 0x0002 },
+            LocPixEdge { to_loc: 54, from_pix: 109, to_pix: 111, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 52, from_pix: 108, to_pix: 106, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 54
@@ -2872,8 +2873,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135130430,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 55, from_pix: 111, to_pix: 113, dir: 0x0001 },
-            LocPixEdge { to_loc: 53, from_pix: 110, to_pix: 108, dir: 0x0002 },
+            LocPixEdge { to_loc: 55, from_pix: 111, to_pix: 113, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 53, from_pix: 110, to_pix: 108, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 55
@@ -2881,8 +2882,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134634320,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 56, from_pix: 113, to_pix: 115, dir: 0x0001 },
-            LocPixEdge { to_loc: 54, from_pix: 112, to_pix: 110, dir: 0x0002 },
+            LocPixEdge { to_loc: 56, from_pix: 113, to_pix: 115, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 54, from_pix: 112, to_pix: 110, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 56
@@ -2890,7 +2891,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135098700,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 55, from_pix: 114, to_pix: 112, dir: 0x0001 },
+            LocPixEdge { to_loc: 55, from_pix: 114, to_pix: 112, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 57
@@ -2898,8 +2899,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135740170,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 58, from_pix: 117, to_pix: 119, dir: 0x0001 },
-            LocPixEdge { to_loc: 51, from_pix: 116, to_pix: 104, dir: 0x0002 },
+            LocPixEdge { to_loc: 58, from_pix: 117, to_pix: 119, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 51, from_pix: 116, to_pix: 104, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 58
@@ -2907,8 +2908,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136150350,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 59, from_pix: 119, to_pix: 121, dir: 0x0001 },
-            LocPixEdge { to_loc: 57, from_pix: 118, to_pix: 116, dir: 0x0002 },
+            LocPixEdge { to_loc: 59, from_pix: 119, to_pix: 121, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 57, from_pix: 118, to_pix: 116, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 59
@@ -2916,8 +2917,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136270090,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 60, from_pix: 121, to_pix: 123, dir: 0x0001 },
-            LocPixEdge { to_loc: 58, from_pix: 120, to_pix: 118, dir: 0x0002 },
+            LocPixEdge { to_loc: 60, from_pix: 121, to_pix: 123, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 58, from_pix: 120, to_pix: 118, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 60
@@ -2925,8 +2926,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136335890,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 61, from_pix: 123, to_pix: 125, dir: 0x0001 },
-            LocPixEdge { to_loc: 59, from_pix: 122, to_pix: 120, dir: 0x0002 },
+            LocPixEdge { to_loc: 61, from_pix: 123, to_pix: 125, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 59, from_pix: 122, to_pix: 120, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 61
@@ -2934,7 +2935,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136313050,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 60, from_pix: 124, to_pix: 122, dir: 0x0001 },
+            LocPixEdge { to_loc: 60, from_pix: 124, to_pix: 122, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 62
@@ -2942,8 +2943,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135384650,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 63, from_pix: 127, to_pix: 129, dir: 0x0001 },
-            LocPixEdge { to_loc: 49, from_pix: 126, to_pix: 100, dir: 0x0002 },
+            LocPixEdge { to_loc: 63, from_pix: 127, to_pix: 129, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 49, from_pix: 126, to_pix: 100, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 63
@@ -2951,7 +2952,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135627000,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 62, from_pix: 128, to_pix: 126, dir: 0x0001 },
+            LocPixEdge { to_loc: 62, from_pix: 128, to_pix: 126, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 64
@@ -2959,8 +2960,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134740300,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 66, from_pix: 131, to_pix: 135, dir: 0x0001 },
-            LocPixEdge { to_loc: 48, from_pix: 130, to_pix: 99, dir: 0x0002 },
+            LocPixEdge { to_loc: 66, from_pix: 131, to_pix: 135, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 48, from_pix: 130, to_pix: 99, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 65
@@ -2968,8 +2969,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134559890,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 66, from_pix: 133, to_pix: 135, dir: 0x0001 },
-            LocPixEdge { to_loc: 37, from_pix: 132, to_pix: 76, dir: 0x0002 },
+            LocPixEdge { to_loc: 66, from_pix: 133, to_pix: 135, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 37, from_pix: 132, to_pix: 76, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 66
@@ -2977,10 +2978,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134618230,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 67, from_pix: 135, to_pix: 527, dir: 0x0001 },
-            LocPixEdge { to_loc: 68, from_pix: 135, to_pix: 137, dir: 0x0001 },
-            LocPixEdge { to_loc: 65, from_pix: 134, to_pix: 132, dir: 0x0002 },
-            LocPixEdge { to_loc: 64, from_pix: 134, to_pix: 130, dir: 0x0002 },
+            LocPixEdge { to_loc: 67, from_pix: 135, to_pix: 527, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 68, from_pix: 135, to_pix: 137, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 65, from_pix: 134, to_pix: 132, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 64, from_pix: 134, to_pix: 130, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 67
@@ -2988,8 +2989,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134667710,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 238, from_pix: 527, to_pix: 531, dir: 0x0001 },
-            LocPixEdge { to_loc: 66, from_pix: 526, to_pix: 134, dir: 0x0002 },
+            LocPixEdge { to_loc: 238, from_pix: 527, to_pix: 531, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 66, from_pix: 526, to_pix: 134, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 68
@@ -2997,11 +2998,11 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134692210,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 116, from_pix: 137, to_pix: 237, dir: 0x0001 },
-            LocPixEdge { to_loc: 66, from_pix: 136, to_pix: 134, dir: 0x0002 },
-            LocPixEdge { to_loc: 79, from_pix: 528, to_pix: 159, dir: 0x0010 },
-            LocPixEdge { to_loc: 69, from_pix: 528, to_pix: 139, dir: 0x0010 },
-            LocPixEdge { to_loc: 238, from_pix: 529, to_pix: 531, dir: 0x0020 },
+            LocPixEdge { to_loc: 116, from_pix: 137, to_pix: 237, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 66, from_pix: 136, to_pix: 134, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 79, from_pix: 528, to_pix: 159, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 69, from_pix: 528, to_pix: 139, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 238, from_pix: 529, to_pix: 531, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 69
@@ -3009,8 +3010,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134786960,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 70, from_pix: 139, to_pix: 141, dir: 0x0001 },
-            LocPixEdge { to_loc: 68, from_pix: 138, to_pix: 529, dir: 0x0002 },
+            LocPixEdge { to_loc: 70, from_pix: 139, to_pix: 141, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 68, from_pix: 138, to_pix: 529, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 70
@@ -3018,8 +3019,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134981480,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 71, from_pix: 141, to_pix: 143, dir: 0x0001 },
-            LocPixEdge { to_loc: 69, from_pix: 140, to_pix: 138, dir: 0x0002 },
+            LocPixEdge { to_loc: 71, from_pix: 141, to_pix: 143, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 69, from_pix: 140, to_pix: 138, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 71
@@ -3027,8 +3028,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135258530,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 72, from_pix: 143, to_pix: 145, dir: 0x0001 },
-            LocPixEdge { to_loc: 70, from_pix: 142, to_pix: 140, dir: 0x0002 },
+            LocPixEdge { to_loc: 72, from_pix: 143, to_pix: 145, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 70, from_pix: 142, to_pix: 140, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 72
@@ -3036,8 +3037,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135535310,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 73, from_pix: 145, to_pix: 147, dir: 0x0001 },
-            LocPixEdge { to_loc: 71, from_pix: 144, to_pix: 142, dir: 0x0002 },
+            LocPixEdge { to_loc: 73, from_pix: 145, to_pix: 147, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 71, from_pix: 144, to_pix: 142, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 73
@@ -3045,8 +3046,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135795460,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 74, from_pix: 147, to_pix: 149, dir: 0x0001 },
-            LocPixEdge { to_loc: 72, from_pix: 146, to_pix: 144, dir: 0x0002 },
+            LocPixEdge { to_loc: 74, from_pix: 147, to_pix: 149, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 72, from_pix: 146, to_pix: 144, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 74
@@ -3054,8 +3055,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136014610,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 75, from_pix: 149, to_pix: 151, dir: 0x0001 },
-            LocPixEdge { to_loc: 73, from_pix: 148, to_pix: 146, dir: 0x0002 },
+            LocPixEdge { to_loc: 75, from_pix: 149, to_pix: 151, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 73, from_pix: 148, to_pix: 146, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 75
@@ -3063,8 +3064,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136254800,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 76, from_pix: 151, to_pix: 153, dir: 0x0001 },
-            LocPixEdge { to_loc: 74, from_pix: 150, to_pix: 148, dir: 0x0002 },
+            LocPixEdge { to_loc: 76, from_pix: 151, to_pix: 153, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 74, from_pix: 150, to_pix: 148, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 76
@@ -3072,8 +3073,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136915780,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 77, from_pix: 153, to_pix: 155, dir: 0x0001 },
-            LocPixEdge { to_loc: 75, from_pix: 152, to_pix: 150, dir: 0x0002 },
+            LocPixEdge { to_loc: 77, from_pix: 153, to_pix: 155, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 75, from_pix: 152, to_pix: 150, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 77
@@ -3081,8 +3082,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 137211440,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 78, from_pix: 155, to_pix: 157, dir: 0x0001 },
-            LocPixEdge { to_loc: 76, from_pix: 154, to_pix: 152, dir: 0x0002 },
+            LocPixEdge { to_loc: 78, from_pix: 155, to_pix: 157, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 76, from_pix: 154, to_pix: 152, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 78
@@ -3090,7 +3091,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 137526600,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 77, from_pix: 156, to_pix: 154, dir: 0x0001 },
+            LocPixEdge { to_loc: 77, from_pix: 156, to_pix: 154, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 79
@@ -3098,8 +3099,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134842960,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 80, from_pix: 159, to_pix: 232, dir: 0x0001 },
-            LocPixEdge { to_loc: 68, from_pix: 158, to_pix: 529, dir: 0x0002 },
+            LocPixEdge { to_loc: 80, from_pix: 159, to_pix: 232, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 68, from_pix: 158, to_pix: 529, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 80
@@ -3107,10 +3108,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134983550,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 114, from_pix: 232, to_pix: 230, dir: 0x0001 },
-            LocPixEdge { to_loc: 79, from_pix: 233, to_pix: 158, dir: 0x0002 },
-            LocPixEdge { to_loc: 81, from_pix: 161, to_pix: 163, dir: 0x0010 },
-            LocPixEdge { to_loc: 115, from_pix: 160, to_pix: 235, dir: 0x0020 },
+            LocPixEdge { to_loc: 114, from_pix: 232, to_pix: 230, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 79, from_pix: 233, to_pix: 158, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 81, from_pix: 161, to_pix: 163, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 115, from_pix: 160, to_pix: 235, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 81
@@ -3118,8 +3119,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135135470,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 82, from_pix: 163, to_pix: 165, dir: 0x0001 },
-            LocPixEdge { to_loc: 80, from_pix: 162, to_pix: 160, dir: 0x0002 },
+            LocPixEdge { to_loc: 82, from_pix: 163, to_pix: 165, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 80, from_pix: 162, to_pix: 160, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 82
@@ -3127,8 +3128,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135236240,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 83, from_pix: 165, to_pix: 167, dir: 0x0001 },
-            LocPixEdge { to_loc: 81, from_pix: 164, to_pix: 162, dir: 0x0002 },
+            LocPixEdge { to_loc: 83, from_pix: 165, to_pix: 167, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 81, from_pix: 164, to_pix: 162, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 83
@@ -3136,8 +3137,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135473280,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 84, from_pix: 167, to_pix: 169, dir: 0x0001 },
-            LocPixEdge { to_loc: 82, from_pix: 166, to_pix: 164, dir: 0x0002 },
+            LocPixEdge { to_loc: 84, from_pix: 167, to_pix: 169, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 82, from_pix: 166, to_pix: 164, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 84
@@ -3145,8 +3146,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135606500,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 85, from_pix: 169, to_pix: 195, dir: 0x0001 },
-            LocPixEdge { to_loc: 83, from_pix: 168, to_pix: 166, dir: 0x0002 },
+            LocPixEdge { to_loc: 85, from_pix: 169, to_pix: 195, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 83, from_pix: 168, to_pix: 166, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 85
@@ -3154,10 +3155,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135745390,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 97, from_pix: 195, to_pix: 197, dir: 0x0001 },
-            LocPixEdge { to_loc: 84, from_pix: 194, to_pix: 168, dir: 0x0002 },
-            LocPixEdge { to_loc: 86, from_pix: 171, to_pix: 173, dir: 0x0010 },
-            LocPixEdge { to_loc: 103, from_pix: 170, to_pix: 209, dir: 0x0020 },
+            LocPixEdge { to_loc: 97, from_pix: 195, to_pix: 197, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 84, from_pix: 194, to_pix: 168, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 86, from_pix: 171, to_pix: 173, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 103, from_pix: 170, to_pix: 209, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 86
@@ -3165,8 +3166,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135890290,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 87, from_pix: 173, to_pix: 175, dir: 0x0001 },
-            LocPixEdge { to_loc: 85, from_pix: 172, to_pix: 170, dir: 0x0002 },
+            LocPixEdge { to_loc: 87, from_pix: 173, to_pix: 175, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 85, from_pix: 172, to_pix: 170, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 87
@@ -3174,8 +3175,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136106930,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 88, from_pix: 175, to_pix: 177, dir: 0x0001 },
-            LocPixEdge { to_loc: 86, from_pix: 174, to_pix: 172, dir: 0x0002 },
+            LocPixEdge { to_loc: 88, from_pix: 175, to_pix: 177, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 86, from_pix: 174, to_pix: 172, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 88
@@ -3183,8 +3184,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136497780,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 89, from_pix: 177, to_pix: 179, dir: 0x0001 },
-            LocPixEdge { to_loc: 87, from_pix: 176, to_pix: 174, dir: 0x0002 },
+            LocPixEdge { to_loc: 89, from_pix: 177, to_pix: 179, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 87, from_pix: 176, to_pix: 174, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 89
@@ -3192,8 +3193,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136737440,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 90, from_pix: 179, to_pix: 181, dir: 0x0001 },
-            LocPixEdge { to_loc: 88, from_pix: 178, to_pix: 176, dir: 0x0002 },
+            LocPixEdge { to_loc: 90, from_pix: 179, to_pix: 181, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 88, from_pix: 178, to_pix: 176, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 90
@@ -3201,8 +3202,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 137000550,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 91, from_pix: 181, to_pix: 183, dir: 0x0001 },
-            LocPixEdge { to_loc: 89, from_pix: 180, to_pix: 178, dir: 0x0002 },
+            LocPixEdge { to_loc: 91, from_pix: 181, to_pix: 183, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 89, from_pix: 180, to_pix: 178, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 91
@@ -3210,8 +3211,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 137610740,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 92, from_pix: 183, to_pix: 185, dir: 0x0001 },
-            LocPixEdge { to_loc: 90, from_pix: 182, to_pix: 180, dir: 0x0002 },
+            LocPixEdge { to_loc: 92, from_pix: 183, to_pix: 185, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 90, from_pix: 182, to_pix: 180, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 92
@@ -3219,8 +3220,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 137906930,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 93, from_pix: 185, to_pix: 187, dir: 0x0001 },
-            LocPixEdge { to_loc: 91, from_pix: 184, to_pix: 182, dir: 0x0002 },
+            LocPixEdge { to_loc: 93, from_pix: 185, to_pix: 187, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 91, from_pix: 184, to_pix: 182, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 93
@@ -3228,8 +3229,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 138347940,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 94, from_pix: 187, to_pix: 189, dir: 0x0001 },
-            LocPixEdge { to_loc: 92, from_pix: 186, to_pix: 184, dir: 0x0002 },
+            LocPixEdge { to_loc: 94, from_pix: 187, to_pix: 189, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 92, from_pix: 186, to_pix: 184, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 94
@@ -3237,8 +3238,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 138667870,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 95, from_pix: 189, to_pix: 191, dir: 0x0001 },
-            LocPixEdge { to_loc: 93, from_pix: 188, to_pix: 186, dir: 0x0002 },
+            LocPixEdge { to_loc: 95, from_pix: 189, to_pix: 191, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 93, from_pix: 188, to_pix: 186, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 95
@@ -3246,8 +3247,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 138882800,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 96, from_pix: 191, to_pix: 193, dir: 0x0001 },
-            LocPixEdge { to_loc: 94, from_pix: 190, to_pix: 188, dir: 0x0002 },
+            LocPixEdge { to_loc: 96, from_pix: 191, to_pix: 193, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 94, from_pix: 190, to_pix: 188, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 96
@@ -3255,7 +3256,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 139088920,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 95, from_pix: 192, to_pix: 190, dir: 0x0001 },
+            LocPixEdge { to_loc: 95, from_pix: 192, to_pix: 190, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 97
@@ -3263,8 +3264,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135887590,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 98, from_pix: 197, to_pix: 199, dir: 0x0001 },
-            LocPixEdge { to_loc: 85, from_pix: 196, to_pix: 194, dir: 0x0002 },
+            LocPixEdge { to_loc: 98, from_pix: 197, to_pix: 199, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 85, from_pix: 196, to_pix: 194, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 98
@@ -3272,8 +3273,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135905390,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 99, from_pix: 199, to_pix: 201, dir: 0x0001 },
-            LocPixEdge { to_loc: 97, from_pix: 198, to_pix: 196, dir: 0x0002 },
+            LocPixEdge { to_loc: 99, from_pix: 199, to_pix: 201, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 97, from_pix: 198, to_pix: 196, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 99
@@ -3281,8 +3282,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135968950,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 100, from_pix: 201, to_pix: 203, dir: 0x0001 },
-            LocPixEdge { to_loc: 98, from_pix: 200, to_pix: 198, dir: 0x0002 },
+            LocPixEdge { to_loc: 100, from_pix: 201, to_pix: 203, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 98, from_pix: 200, to_pix: 198, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 100
@@ -3290,8 +3291,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136053270,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 101, from_pix: 203, to_pix: 205, dir: 0x0001 },
-            LocPixEdge { to_loc: 99, from_pix: 202, to_pix: 200, dir: 0x0002 },
+            LocPixEdge { to_loc: 101, from_pix: 203, to_pix: 205, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 99, from_pix: 202, to_pix: 200, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 101
@@ -3299,8 +3300,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136197090,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 102, from_pix: 205, to_pix: 207, dir: 0x0001 },
-            LocPixEdge { to_loc: 100, from_pix: 204, to_pix: 202, dir: 0x0002 },
+            LocPixEdge { to_loc: 102, from_pix: 205, to_pix: 207, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 100, from_pix: 204, to_pix: 202, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 102
@@ -3308,7 +3309,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 136345420,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 101, from_pix: 206, to_pix: 204, dir: 0x0001 },
+            LocPixEdge { to_loc: 101, from_pix: 206, to_pix: 204, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 103
@@ -3316,8 +3317,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135550320,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 114, from_pix: 209, to_pix: 231, dir: 0x0001 },
-            LocPixEdge { to_loc: 85, from_pix: 208, to_pix: 171, dir: 0x0002 },
+            LocPixEdge { to_loc: 114, from_pix: 209, to_pix: 231, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 85, from_pix: 208, to_pix: 171, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 104
@@ -3325,9 +3326,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135368740,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 105, from_pix: 211, to_pix: 213, dir: 0x0001 },
-            LocPixEdge { to_loc: 114, from_pix: 210, to_pix: 231, dir: 0x0002 },
-            LocPixEdge { to_loc: 110, from_pix: 211, to_pix: 243, dir: 0x0001 },
+            LocPixEdge { to_loc: 105, from_pix: 211, to_pix: 213, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 114, from_pix: 210, to_pix: 231, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 110, from_pix: 211, to_pix: 223, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 105
@@ -3335,8 +3336,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135360110,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 106, from_pix: 213, to_pix: 215, dir: 0x0001 },
-            LocPixEdge { to_loc: 104, from_pix: 212, to_pix: 210, dir: 0x0002 },
+            LocPixEdge { to_loc: 106, from_pix: 213, to_pix: 215, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 104, from_pix: 212, to_pix: 210, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 106
@@ -3344,8 +3345,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135415210,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 107, from_pix: 215, to_pix: 217, dir: 0x0001 },
-            LocPixEdge { to_loc: 105, from_pix: 214, to_pix: 212, dir: 0x0002 },
+            LocPixEdge { to_loc: 107, from_pix: 215, to_pix: 217, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 105, from_pix: 214, to_pix: 212, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 107
@@ -3353,8 +3354,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135483890,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 108, from_pix: 217, to_pix: 219, dir: 0x0001 },
-            LocPixEdge { to_loc: 106, from_pix: 216, to_pix: 214, dir: 0x0002 },
+            LocPixEdge { to_loc: 108, from_pix: 217, to_pix: 219, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 106, from_pix: 216, to_pix: 214, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 108
@@ -3362,8 +3363,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135543940,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 109, from_pix: 219, to_pix: 221, dir: 0x0001 },
-            LocPixEdge { to_loc: 107, from_pix: 218, to_pix: 216, dir: 0x0002 },
+            LocPixEdge { to_loc: 109, from_pix: 219, to_pix: 221, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 107, from_pix: 218, to_pix: 216, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 109
@@ -3371,7 +3372,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135656480,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 108, from_pix: 220, to_pix: 218, dir: 0x0001 },
+            LocPixEdge { to_loc: 108, from_pix: 220, to_pix: 218, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 110
@@ -3379,8 +3380,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135317820,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 111, from_pix: 223, to_pix: 225, dir: 0x0001 },
-            LocPixEdge { to_loc: 104, from_pix: 222, to_pix: 210, dir: 0x0002 },
+            LocPixEdge { to_loc: 111, from_pix: 223, to_pix: 225, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 104, from_pix: 222, to_pix: 210, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 111
@@ -3388,8 +3389,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135256550,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 112, from_pix: 225, to_pix: 227, dir: 0x0001 },
-            LocPixEdge { to_loc: 110, from_pix: 224, to_pix: 222, dir: 0x0002 },
+            LocPixEdge { to_loc: 112, from_pix: 225, to_pix: 227, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 110, from_pix: 224, to_pix: 222, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 112
@@ -3397,8 +3398,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135123240,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 113, from_pix: 227, to_pix: 229, dir: 0x0001 },
-            LocPixEdge { to_loc: 111, from_pix: 226, to_pix: 224, dir: 0x0002 },
+            LocPixEdge { to_loc: 113, from_pix: 227, to_pix: 229, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 111, from_pix: 226, to_pix: 224, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 113
@@ -3406,7 +3407,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135042340,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 112, from_pix: 228, to_pix: 226, dir: 0x0001 },
+            LocPixEdge { to_loc: 112, from_pix: 228, to_pix: 226, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 114
@@ -3414,9 +3415,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135190750,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 80, from_pix: 231, to_pix: 233, dir: 0x0001 },
-            LocPixEdge { to_loc: 103, from_pix: 230, to_pix: 208, dir: 0x0002 },
-            LocPixEdge { to_loc: 104, from_pix: 230, to_pix: 211, dir: 0x0002 },
+            LocPixEdge { to_loc: 80, from_pix: 231, to_pix: 233, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 103, from_pix: 230, to_pix: 208, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 104, from_pix: 230, to_pix: 211, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 115
@@ -3424,8 +3425,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134874960,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 116, from_pix: 235, to_pix: 535, dir: 0x0001 },
-            LocPixEdge { to_loc: 80, from_pix: 234, to_pix: 161, dir: 0x0002 },
+            LocPixEdge { to_loc: 116, from_pix: 235, to_pix: 535, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 80, from_pix: 234, to_pix: 161, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 116
@@ -3433,10 +3434,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134758460,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 117, from_pix: 237, to_pix: 239, dir: 0x0001 },
-            LocPixEdge { to_loc: 68, from_pix: 236, to_pix: 136, dir: 0x0002 },
-            LocPixEdge { to_loc: 115, from_pix: 534, to_pix: 234, dir: 0x0010 },
-            LocPixEdge { to_loc: 239, from_pix: 535, to_pix: 537, dir: 0x0020 },
+            LocPixEdge { to_loc: 117, from_pix: 237, to_pix: 239, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 68, from_pix: 236, to_pix: 136, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 115, from_pix: 534, to_pix: 234, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 239, from_pix: 535, to_pix: 537, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 117
@@ -3444,8 +3445,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134647080,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 118, from_pix: 239, to_pix: 241, dir: 0x0001 },
-            LocPixEdge { to_loc: 116, from_pix: 238, to_pix: 236, dir: 0x0002 },
+            LocPixEdge { to_loc: 118, from_pix: 239, to_pix: 241, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 116, from_pix: 238, to_pix: 236, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 118
@@ -3453,8 +3454,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134559440,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 119, from_pix: 241, to_pix: 243, dir: 0x0001 },
-            LocPixEdge { to_loc: 117, from_pix: 240, to_pix: 238, dir: 0x0002 },
+            LocPixEdge { to_loc: 119, from_pix: 241, to_pix: 243, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 117, from_pix: 240, to_pix: 238, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 119
@@ -3462,8 +3463,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134383520,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 120, from_pix: 243, to_pix: 245, dir: 0x0001 },
-            LocPixEdge { to_loc: 118, from_pix: 242, to_pix: 240, dir: 0x0002 },
+            LocPixEdge { to_loc: 120, from_pix: 243, to_pix: 245, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 118, from_pix: 242, to_pix: 240, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 120
@@ -3471,8 +3472,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134274210,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 121, from_pix: 245, to_pix: 247, dir: 0x0001 },
-            LocPixEdge { to_loc: 119, from_pix: 244, to_pix: 242, dir: 0x0002 },
+            LocPixEdge { to_loc: 121, from_pix: 245, to_pix: 247, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 119, from_pix: 244, to_pix: 242, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 121
@@ -3480,11 +3481,11 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134151420,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 122, from_pix: 595, to_pix: 249, dir: 0x0001 },
-            LocPixEdge { to_loc: 264, from_pix: 594, to_pix: 592, dir: 0x0002 },
-            LocPixEdge { to_loc: 158, from_pix: 247, to_pix: 309, dir: 0x0010 },
-            LocPixEdge { to_loc: 120, from_pix: 246, to_pix: 244, dir: 0x0020 },
-            LocPixEdge { to_loc: 133, from_pix: 247, to_pix: 278, dir: 0x0010 },
+            LocPixEdge { to_loc: 122, from_pix: 595, to_pix: 249, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 264, from_pix: 594, to_pix: 592, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 158, from_pix: 247, to_pix: 309, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 120, from_pix: 246, to_pix: 244, dir: 0x0020, lines: 0x0 },
+            LocPixEdge { to_loc: 133, from_pix: 247, to_pix: 278, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 122
@@ -3492,8 +3493,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134137660,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 123, from_pix: 249, to_pix: 251, dir: 0x0001 },
-            LocPixEdge { to_loc: 121, from_pix: 248, to_pix: 594, dir: 0x0002 },
+            LocPixEdge { to_loc: 123, from_pix: 249, to_pix: 251, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 121, from_pix: 248, to_pix: 594, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 123
@@ -3501,9 +3502,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134122830,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 124, from_pix: 253, to_pix: 255, dir: 0x0001 },
-            LocPixEdge { to_loc: 133, from_pix: 252, to_pix: 279, dir: 0x0002 },
-            LocPixEdge { to_loc: 122, from_pix: 250, to_pix: 248, dir: 0x0010 },
+            LocPixEdge { to_loc: 124, from_pix: 253, to_pix: 255, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 133, from_pix: 252, to_pix: 279, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 122, from_pix: 250, to_pix: 248, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 124
@@ -3511,8 +3512,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134290930,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 125, from_pix: 255, to_pix: 257, dir: 0x0001 },
-            LocPixEdge { to_loc: 123, from_pix: 254, to_pix: 252, dir: 0x0002 },
+            LocPixEdge { to_loc: 125, from_pix: 255, to_pix: 257, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 123, from_pix: 254, to_pix: 252, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 125
@@ -3520,9 +3521,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134429720,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 126, from_pix: 257, to_pix: 259, dir: 0x0001 },
-            LocPixEdge { to_loc: 124, from_pix: 256, to_pix: 254, dir: 0x0002 },
-            LocPixEdge { to_loc: 132, from_pix: 257, to_pix: 271, dir: 0x0001 },
+            LocPixEdge { to_loc: 126, from_pix: 257, to_pix: 259, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 124, from_pix: 256, to_pix: 254, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 132, from_pix: 257, to_pix: 271, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 126
@@ -3530,8 +3531,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134700840,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 127, from_pix: 259, to_pix: 261, dir: 0x0001 },
-            LocPixEdge { to_loc: 125, from_pix: 258, to_pix: 256, dir: 0x0002 },
+            LocPixEdge { to_loc: 127, from_pix: 259, to_pix: 261, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 125, from_pix: 258, to_pix: 256, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 127
@@ -3539,8 +3540,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134923680,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 128, from_pix: 261, to_pix: 263, dir: 0x0001 },
-            LocPixEdge { to_loc: 126, from_pix: 260, to_pix: 258, dir: 0x0002 },
+            LocPixEdge { to_loc: 128, from_pix: 261, to_pix: 263, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 126, from_pix: 260, to_pix: 258, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 128
@@ -3548,8 +3549,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135145270,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 129, from_pix: 263, to_pix: 265, dir: 0x0001 },
-            LocPixEdge { to_loc: 127, from_pix: 262, to_pix: 260, dir: 0x0002 },
+            LocPixEdge { to_loc: 129, from_pix: 263, to_pix: 265, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 127, from_pix: 262, to_pix: 260, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 129
@@ -3557,8 +3558,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135330530,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 130, from_pix: 265, to_pix: 267, dir: 0x0001 },
-            LocPixEdge { to_loc: 128, from_pix: 264, to_pix: 262, dir: 0x0002 },
+            LocPixEdge { to_loc: 130, from_pix: 265, to_pix: 267, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 128, from_pix: 264, to_pix: 262, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 130
@@ -3566,8 +3567,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135645960,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 131, from_pix: 267, to_pix: 269, dir: 0x0001 },
-            LocPixEdge { to_loc: 129, from_pix: 266, to_pix: 264, dir: 0x0002 },
+            LocPixEdge { to_loc: 131, from_pix: 267, to_pix: 269, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 129, from_pix: 266, to_pix: 264, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 131
@@ -3575,7 +3576,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 135926970,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 130, from_pix: 268, to_pix: 266, dir: 0x0001 },
+            LocPixEdge { to_loc: 130, from_pix: 268, to_pix: 266, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 132
@@ -3583,8 +3584,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134197830,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 143, from_pix: 271, to_pix: 273, dir: 0x0001 },
-            LocPixEdge { to_loc: 125, from_pix: 270, to_pix: 256, dir: 0x0002 },
+            LocPixEdge { to_loc: 143, from_pix: 271, to_pix: 273, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 125, from_pix: 270, to_pix: 256, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 133
@@ -3592,10 +3593,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133978380,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 134, from_pix: 278, to_pix: 281, dir: 0x0001 },
-            LocPixEdge { to_loc: 121, from_pix: 279, to_pix: 246, dir: 0x0002 },
-            LocPixEdge { to_loc: 123, from_pix: 278, to_pix: 253, dir: 0x0001 },
-            LocPixEdge { to_loc: 158, from_pix: 279, to_pix: 614, dir: 0x0002 },
+            LocPixEdge { to_loc: 134, from_pix: 278, to_pix: 281, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 121, from_pix: 279, to_pix: 246, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 123, from_pix: 278, to_pix: 253, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 158, from_pix: 279, to_pix: 614, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 134
@@ -3603,8 +3604,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133931539,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 135, from_pix: 281, to_pix: 283, dir: 0x0001 },
-            LocPixEdge { to_loc: 133, from_pix: 280, to_pix: 279, dir: 0x0002 },
+            LocPixEdge { to_loc: 135, from_pix: 281, to_pix: 283, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 133, from_pix: 280, to_pix: 279, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 135
@@ -3612,9 +3613,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133802460,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 136, from_pix: 283, to_pix: 285, dir: 0x0001 },
-            LocPixEdge { to_loc: 134, from_pix: 282, to_pix: 280, dir: 0x0002 },
-            LocPixEdge { to_loc: 151, from_pix: 283, to_pix: 306, dir: 0x0001 },
+            LocPixEdge { to_loc: 136, from_pix: 283, to_pix: 285, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 134, from_pix: 282, to_pix: 280, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 151, from_pix: 283, to_pix: 306, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 136
@@ -3622,8 +3623,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133629410,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 137, from_pix: 285, to_pix: 287, dir: 0x0001 },
-            LocPixEdge { to_loc: 135, from_pix: 284, to_pix: 282, dir: 0x0002 },
+            LocPixEdge { to_loc: 137, from_pix: 285, to_pix: 287, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 135, from_pix: 284, to_pix: 282, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 137
@@ -3631,9 +3632,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133355240,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 138, from_pix: 287, to_pix: 289, dir: 0x0001 },
-            LocPixEdge { to_loc: 136, from_pix: 286, to_pix: 284, dir: 0x0002 },
-            LocPixEdge { to_loc: 149, from_pix: 304, to_pix: 330, dir: 0x0010 },
+            LocPixEdge { to_loc: 138, from_pix: 287, to_pix: 289, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 136, from_pix: 286, to_pix: 284, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 149, from_pix: 304, to_pix: 330, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 138
@@ -3641,8 +3642,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133205480,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 139, from_pix: 289, to_pix: 291, dir: 0x0001 },
-            LocPixEdge { to_loc: 137, from_pix: 288, to_pix: 286, dir: 0x0002 },
+            LocPixEdge { to_loc: 139, from_pix: 289, to_pix: 291, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 137, from_pix: 288, to_pix: 286, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 139
@@ -3650,8 +3651,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133068040,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 140, from_pix: 291, to_pix: 293, dir: 0x0001 },
-            LocPixEdge { to_loc: 138, from_pix: 290, to_pix: 288, dir: 0x0002 },
+            LocPixEdge { to_loc: 140, from_pix: 291, to_pix: 293, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 138, from_pix: 290, to_pix: 288, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 140
@@ -3659,8 +3660,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132895630,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 144, from_pix: 293, to_pix: 295, dir: 0x0001 },
-            LocPixEdge { to_loc: 139, from_pix: 292, to_pix: 290, dir: 0x0002 },
+            LocPixEdge { to_loc: 144, from_pix: 293, to_pix: 295, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 139, from_pix: 292, to_pix: 290, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 141
@@ -3668,8 +3669,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133214560,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 142, from_pix: 276, to_pix: 274, dir: 0x0001 },
-            LocPixEdge { to_loc: 144, from_pix: 277, to_pix: 295, dir: 0x0002 },
+            LocPixEdge { to_loc: 142, from_pix: 276, to_pix: 274, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 144, from_pix: 277, to_pix: 295, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 142
@@ -3677,8 +3678,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133405130,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 143, from_pix: 274, to_pix: 272, dir: 0x0001 },
-            LocPixEdge { to_loc: 141, from_pix: 275, to_pix: 277, dir: 0x0002 },
+            LocPixEdge { to_loc: 143, from_pix: 274, to_pix: 272, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 141, from_pix: 275, to_pix: 277, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 143
@@ -3686,8 +3687,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133880660,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 132, from_pix: 272, to_pix: 270, dir: 0x0001 },
-            LocPixEdge { to_loc: 142, from_pix: 273, to_pix: 275, dir: 0x0002 },
+            LocPixEdge { to_loc: 132, from_pix: 272, to_pix: 270, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 142, from_pix: 273, to_pix: 275, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 144
@@ -3695,9 +3696,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132872250,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 145, from_pix: 295, to_pix: 297, dir: 0x0001 },
-            LocPixEdge { to_loc: 140, from_pix: 294, to_pix: 292, dir: 0x0002 },
-            LocPixEdge { to_loc: 141, from_pix: 294, to_pix: 276, dir: 0x0002 },
+            LocPixEdge { to_loc: 145, from_pix: 295, to_pix: 297, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 140, from_pix: 294, to_pix: 292, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 141, from_pix: 294, to_pix: 276, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 145
@@ -3705,8 +3706,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132888430,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 146, from_pix: 297, to_pix: 299, dir: 0x0001 },
-            LocPixEdge { to_loc: 144, from_pix: 296, to_pix: 294, dir: 0x0002 },
+            LocPixEdge { to_loc: 146, from_pix: 297, to_pix: 299, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 144, from_pix: 296, to_pix: 294, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 146
@@ -3714,8 +3715,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132767890,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 147, from_pix: 299, to_pix: 301, dir: 0x0001 },
-            LocPixEdge { to_loc: 145, from_pix: 298, to_pix: 296, dir: 0x0002 },
+            LocPixEdge { to_loc: 147, from_pix: 299, to_pix: 301, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 145, from_pix: 298, to_pix: 296, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 147
@@ -3723,8 +3724,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132632780,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 148, from_pix: 301, to_pix: 303, dir: 0x0001 },
-            LocPixEdge { to_loc: 146, from_pix: 300, to_pix: 298, dir: 0x0002 },
+            LocPixEdge { to_loc: 148, from_pix: 301, to_pix: 303, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 146, from_pix: 300, to_pix: 298, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 148
@@ -3732,7 +3733,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132483110,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 147, from_pix: 302, to_pix: 300, dir: 0x0001 },
+            LocPixEdge { to_loc: 147, from_pix: 302, to_pix: 300, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 149
@@ -3740,8 +3741,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133255640,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 150, from_pix: 330, to_pix: 326, dir: 0x0001 },
-            LocPixEdge { to_loc: 137, from_pix: 331, to_pix: 305, dir: 0x0002 },
+            LocPixEdge { to_loc: 150, from_pix: 330, to_pix: 326, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 137, from_pix: 331, to_pix: 305, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 150
@@ -3749,10 +3750,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133329170,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 151, from_pix: 328, to_pix: 307, dir: 0x0001 },
-            LocPixEdge { to_loc: 169, from_pix: 329, to_pix: 333, dir: 0x0002 },
-            LocPixEdge { to_loc: 149, from_pix: 327, to_pix: 331, dir: 0x0010 },
-            LocPixEdge { to_loc: 152, from_pix: 326, to_pix: 324, dir: 0x0020 },
+            LocPixEdge { to_loc: 151, from_pix: 328, to_pix: 307, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 169, from_pix: 329, to_pix: 333, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 149, from_pix: 327, to_pix: 331, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 152, from_pix: 326, to_pix: 324, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 151
@@ -3760,8 +3761,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133497450,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 150, from_pix: 306, to_pix: 329, dir: 0x0001 },
-            LocPixEdge { to_loc: 135, from_pix: 307, to_pix: 282, dir: 0x0002 },
+            LocPixEdge { to_loc: 150, from_pix: 306, to_pix: 329, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 135, from_pix: 307, to_pix: 282, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 152
@@ -3769,8 +3770,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133390390,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 153, from_pix: 324, to_pix: 322, dir: 0x0001 },
-            LocPixEdge { to_loc: 150, from_pix: 325, to_pix: 327, dir: 0x0002 },
+            LocPixEdge { to_loc: 153, from_pix: 324, to_pix: 322, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 150, from_pix: 325, to_pix: 327, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 153
@@ -3778,8 +3779,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133473000,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 154, from_pix: 322, to_pix: 320, dir: 0x0001 },
-            LocPixEdge { to_loc: 152, from_pix: 323, to_pix: 325, dir: 0x0002 },
+            LocPixEdge { to_loc: 154, from_pix: 322, to_pix: 320, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 152, from_pix: 323, to_pix: 325, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 154
@@ -3787,8 +3788,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133606310,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 155, from_pix: 320, to_pix: 318, dir: 0x0001 },
-            LocPixEdge { to_loc: 153, from_pix: 321, to_pix: 323, dir: 0x0002 },
+            LocPixEdge { to_loc: 155, from_pix: 320, to_pix: 318, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 153, from_pix: 321, to_pix: 323, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 155
@@ -3796,8 +3797,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133642810,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 156, from_pix: 318, to_pix: 314, dir: 0x0001 },
-            LocPixEdge { to_loc: 154, from_pix: 319, to_pix: 321, dir: 0x0002 },
+            LocPixEdge { to_loc: 156, from_pix: 318, to_pix: 314, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 154, from_pix: 319, to_pix: 321, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 156
@@ -3805,9 +3806,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133732790,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 157, from_pix: 314, to_pix: 312, dir: 0x0001 },
-            LocPixEdge { to_loc: 155, from_pix: 315, to_pix: 319, dir: 0x0002 },
-            LocPixEdge { to_loc: 161, from_pix: 317, to_pix: 335, dir: 0x0010 },
+            LocPixEdge { to_loc: 157, from_pix: 314, to_pix: 312, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 155, from_pix: 315, to_pix: 319, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 161, from_pix: 317, to_pix: 335, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 157
@@ -3815,8 +3816,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133814410,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 158, from_pix: 312, to_pix: 310, dir: 0x0001 },
-            LocPixEdge { to_loc: 156, from_pix: 313, to_pix: 315, dir: 0x0002 },
+            LocPixEdge { to_loc: 158, from_pix: 312, to_pix: 310, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 156, from_pix: 313, to_pix: 315, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 158
@@ -3824,12 +3825,12 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133883720,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 159, from_pix: 309, to_pix: 337, dir: 0x0001 },
-            LocPixEdge { to_loc: 121, from_pix: 308, to_pix: 246, dir: 0x0002 },
-            LocPixEdge { to_loc: 133, from_pix: 615, to_pix: 278, dir: 0x0010 },
-            LocPixEdge { to_loc: 157, from_pix: 311, to_pix: 313, dir: 0x0100 },
-            LocPixEdge { to_loc: 268, from_pix: 310, to_pix: 597, dir: 0x0200 },
-            LocPixEdge { to_loc: 269, from_pix: 614, to_pix: 612, dir: 0x0020 },
+            LocPixEdge { to_loc: 159, from_pix: 309, to_pix: 337, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 121, from_pix: 308, to_pix: 246, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 133, from_pix: 615, to_pix: 278, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 157, from_pix: 311, to_pix: 313, dir: 0x0100, lines: 0x0 },
+            LocPixEdge { to_loc: 268, from_pix: 310, to_pix: 597, dir: 0x0200, lines: 0x0 },
+            LocPixEdge { to_loc: 269, from_pix: 614, to_pix: 612, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 159
@@ -3837,11 +3838,11 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133660610,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 176, from_pix: 337, to_pix: 371, dir: 0x0001 },
-            LocPixEdge { to_loc: 158, from_pix: 336, to_pix: 308, dir: 0x0002 },
-            LocPixEdge { to_loc: 276, from_pix: 337, to_pix: 718, dir: 0x0001 },
-            LocPixEdge { to_loc: 160, from_pix: 616, to_pix: 339, dir: 0x0010 },
-            LocPixEdge { to_loc: 275, from_pix: 617, to_pix: 619, dir: 0x0020 },
+            LocPixEdge { to_loc: 176, from_pix: 337, to_pix: 371, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 158, from_pix: 336, to_pix: 308, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 276, from_pix: 337, to_pix: 718, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 160, from_pix: 616, to_pix: 339, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 275, from_pix: 617, to_pix: 619, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 160
@@ -3849,10 +3850,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133593910,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 162, from_pix: 339, to_pix: 341, dir: 0x0001 },
-            LocPixEdge { to_loc: 159, from_pix: 338, to_pix: 617, dir: 0x0002 },
-            LocPixEdge { to_loc: 161, from_pix: 366, to_pix: 334, dir: 0x0010 },
-            LocPixEdge { to_loc: 175, from_pix: 367, to_pix: 369, dir: 0x0020 },
+            LocPixEdge { to_loc: 162, from_pix: 339, to_pix: 341, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 159, from_pix: 338, to_pix: 617, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 161, from_pix: 366, to_pix: 334, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 175, from_pix: 367, to_pix: 369, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 161
@@ -3860,8 +3861,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133673640,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 156, from_pix: 334, to_pix: 316, dir: 0x0001 },
-            LocPixEdge { to_loc: 160, from_pix: 335, to_pix: 367, dir: 0x0002 },
+            LocPixEdge { to_loc: 156, from_pix: 334, to_pix: 316, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 160, from_pix: 335, to_pix: 367, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 162
@@ -3869,8 +3870,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133519659,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 163, from_pix: 341, to_pix: 343, dir: 0x0001 },
-            LocPixEdge { to_loc: 160, from_pix: 340, to_pix: 338, dir: 0x0002 },
+            LocPixEdge { to_loc: 163, from_pix: 341, to_pix: 343, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 160, from_pix: 340, to_pix: 338, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 163
@@ -3878,8 +3879,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133410170,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 164, from_pix: 343, to_pix: 345, dir: 0x0001 },
-            LocPixEdge { to_loc: 162, from_pix: 342, to_pix: 340, dir: 0x0002 },
+            LocPixEdge { to_loc: 164, from_pix: 343, to_pix: 345, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 162, from_pix: 342, to_pix: 340, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 164
@@ -3887,8 +3888,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133335020,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 165, from_pix: 345, to_pix: 347, dir: 0x0001 },
-            LocPixEdge { to_loc: 163, from_pix: 344, to_pix: 342, dir: 0x0002 },
+            LocPixEdge { to_loc: 165, from_pix: 345, to_pix: 347, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 163, from_pix: 344, to_pix: 342, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 165
@@ -3896,8 +3897,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133273260,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 166, from_pix: 347, to_pix: 349, dir: 0x0001 },
-            LocPixEdge { to_loc: 164, from_pix: 346, to_pix: 344, dir: 0x0002 },
+            LocPixEdge { to_loc: 166, from_pix: 347, to_pix: 349, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 164, from_pix: 346, to_pix: 344, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 166
@@ -3905,8 +3906,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133115230,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 167, from_pix: 349, to_pix: 351, dir: 0x0001 },
-            LocPixEdge { to_loc: 165, from_pix: 348, to_pix: 346, dir: 0x0002 },
+            LocPixEdge { to_loc: 167, from_pix: 349, to_pix: 351, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 165, from_pix: 348, to_pix: 346, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 167
@@ -3914,8 +3915,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133005289,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 168, from_pix: 351, to_pix: 353, dir: 0x0001 },
-            LocPixEdge { to_loc: 166, from_pix: 350, to_pix: 348, dir: 0x0002 },
+            LocPixEdge { to_loc: 168, from_pix: 351, to_pix: 353, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 166, from_pix: 350, to_pix: 348, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 168
@@ -3923,8 +3924,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132950820,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 170, from_pix: 353, to_pix: 355, dir: 0x0001 },
-            LocPixEdge { to_loc: 167, from_pix: 352, to_pix: 350, dir: 0x0002 },
+            LocPixEdge { to_loc: 170, from_pix: 353, to_pix: 355, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 167, from_pix: 352, to_pix: 350, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 169
@@ -3932,8 +3933,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133155860,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 150, from_pix: 332, to_pix: 328, dir: 0x0001 },
-            LocPixEdge { to_loc: 319, from_pix: 333, to_pix: 359, dir: 0x0002 },
+            LocPixEdge { to_loc: 150, from_pix: 332, to_pix: 328, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 319, from_pix: 333, to_pix: 359, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 170
@@ -3941,8 +3942,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132901200,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 171, from_pix: 355, to_pix: 357, dir: 0x0001 },
-            LocPixEdge { to_loc: 168, from_pix: 354, to_pix: 352, dir: 0x0002 },
+            LocPixEdge { to_loc: 171, from_pix: 355, to_pix: 357, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 168, from_pix: 354, to_pix: 352, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 171
@@ -3950,7 +3951,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132838180,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 170, from_pix: 356, to_pix: 354, dir: 0x0001 },
+            LocPixEdge { to_loc: 170, from_pix: 356, to_pix: 354, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 172
@@ -3958,8 +3959,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132456320,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 173, from_pix: 361, to_pix: 363, dir: 0x0001 },
-            LocPixEdge { to_loc: 319, from_pix: 360, to_pix: 358, dir: 0x0002 },
+            LocPixEdge { to_loc: 173, from_pix: 361, to_pix: 363, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 319, from_pix: 360, to_pix: 358, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 173
@@ -3967,8 +3968,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132286700,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 174, from_pix: 363, to_pix: 365, dir: 0x0001 },
-            LocPixEdge { to_loc: 172, from_pix: 362, to_pix: 360, dir: 0x0002 },
+            LocPixEdge { to_loc: 174, from_pix: 363, to_pix: 365, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 172, from_pix: 362, to_pix: 360, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 174
@@ -3976,7 +3977,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132058730,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 173, from_pix: 364, to_pix: 362, dir: 0x0001 },
+            LocPixEdge { to_loc: 173, from_pix: 364, to_pix: 362, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 175
@@ -3984,8 +3985,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133495300,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 176, from_pix: 369, to_pix: 721, dir: 0x0001 },
-            LocPixEdge { to_loc: 160, from_pix: 368, to_pix: 366, dir: 0x0002 },
+            LocPixEdge { to_loc: 176, from_pix: 369, to_pix: 721, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 160, from_pix: 368, to_pix: 366, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 176
@@ -3993,10 +3994,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133438389,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 177, from_pix: 371, to_pix: 373, dir: 0x0001 },
-            LocPixEdge { to_loc: 159, from_pix: 370, to_pix: 336, dir: 0x0002 },
-            LocPixEdge { to_loc: 175, from_pix: 720, to_pix: 368, dir: 0x0010 },
-            LocPixEdge { to_loc: 277, from_pix: 721, to_pix: 723, dir: 0x0020 },
+            LocPixEdge { to_loc: 177, from_pix: 371, to_pix: 373, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 159, from_pix: 370, to_pix: 336, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 175, from_pix: 720, to_pix: 368, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 277, from_pix: 721, to_pix: 723, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 177
@@ -4004,8 +4005,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133287020,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 178, from_pix: 373, to_pix: 375, dir: 0x0001 },
-            LocPixEdge { to_loc: 176, from_pix: 372, to_pix: 370, dir: 0x0002 },
+            LocPixEdge { to_loc: 178, from_pix: 373, to_pix: 375, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 176, from_pix: 372, to_pix: 370, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 178
@@ -4013,10 +4014,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133001250,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 188, from_pix: 375, to_pix: 395, dir: 0x0001 },
-            LocPixEdge { to_loc: 177, from_pix: 374, to_pix: 372, dir: 0x0002 },
-            LocPixEdge { to_loc: 179, from_pix: 741, to_pix: 377, dir: 0x0010 },
-            LocPixEdge { to_loc: 299, from_pix: 740, to_pix: 738, dir: 0x0020 },
+            LocPixEdge { to_loc: 188, from_pix: 375, to_pix: 395, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 177, from_pix: 374, to_pix: 372, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 179, from_pix: 741, to_pix: 377, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 299, from_pix: 740, to_pix: 738, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 179
@@ -4024,8 +4025,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132936620,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 180, from_pix: 377, to_pix: 379, dir: 0x0001 },
-            LocPixEdge { to_loc: 178, from_pix: 376, to_pix: 740, dir: 0x0002 },
+            LocPixEdge { to_loc: 180, from_pix: 377, to_pix: 379, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 178, from_pix: 376, to_pix: 740, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 180
@@ -4033,8 +4034,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132865780,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 181, from_pix: 379, to_pix: 381, dir: 0x0001 },
-            LocPixEdge { to_loc: 179, from_pix: 378, to_pix: 376, dir: 0x0002 },
+            LocPixEdge { to_loc: 181, from_pix: 379, to_pix: 381, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 179, from_pix: 378, to_pix: 376, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 181
@@ -4042,8 +4043,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132733190,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 182, from_pix: 381, to_pix: 383, dir: 0x0001 },
-            LocPixEdge { to_loc: 180, from_pix: 380, to_pix: 378, dir: 0x0002 },
+            LocPixEdge { to_loc: 182, from_pix: 381, to_pix: 383, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 180, from_pix: 380, to_pix: 378, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 182
@@ -4051,8 +4052,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132628740,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 183, from_pix: 383, to_pix: 385, dir: 0x0001 },
-            LocPixEdge { to_loc: 181, from_pix: 382, to_pix: 380, dir: 0x0002 },
+            LocPixEdge { to_loc: 183, from_pix: 383, to_pix: 385, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 181, from_pix: 382, to_pix: 380, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 183
@@ -4060,8 +4061,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132480680,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 184, from_pix: 385, to_pix: 387, dir: 0x0001 },
-            LocPixEdge { to_loc: 182, from_pix: 384, to_pix: 382, dir: 0x0002 },
+            LocPixEdge { to_loc: 184, from_pix: 385, to_pix: 387, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 182, from_pix: 384, to_pix: 382, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 184
@@ -4069,8 +4070,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132319420,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 185, from_pix: 387, to_pix: 389, dir: 0x0001 },
-            LocPixEdge { to_loc: 183, from_pix: 386, to_pix: 384, dir: 0x0002 },
+            LocPixEdge { to_loc: 185, from_pix: 387, to_pix: 389, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 183, from_pix: 386, to_pix: 384, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 185
@@ -4078,8 +4079,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132176220,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 186, from_pix: 389, to_pix: 391, dir: 0x0001 },
-            LocPixEdge { to_loc: 184, from_pix: 388, to_pix: 386, dir: 0x0002 },
+            LocPixEdge { to_loc: 186, from_pix: 389, to_pix: 391, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 184, from_pix: 388, to_pix: 386, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 186
@@ -4087,8 +4088,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132067630,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 187, from_pix: 391, to_pix: 393, dir: 0x0001 },
-            LocPixEdge { to_loc: 185, from_pix: 390, to_pix: 388, dir: 0x0002 },
+            LocPixEdge { to_loc: 187, from_pix: 391, to_pix: 393, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 185, from_pix: 390, to_pix: 388, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 187
@@ -4096,7 +4097,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 131998410,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 186, from_pix: 392, to_pix: 390, dir: 0x0001 },
+            LocPixEdge { to_loc: 186, from_pix: 392, to_pix: 390, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 188
@@ -4104,8 +4105,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132842410,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 189, from_pix: 395, to_pix: 397, dir: 0x0001 },
-            LocPixEdge { to_loc: 178, from_pix: 394, to_pix: 374, dir: 0x0002 },
+            LocPixEdge { to_loc: 189, from_pix: 395, to_pix: 397, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 178, from_pix: 394, to_pix: 374, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 189
@@ -4113,8 +4114,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132828839,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 195, from_pix: 397, to_pix: 409, dir: 0x0001 },
-            LocPixEdge { to_loc: 188, from_pix: 396, to_pix: 394, dir: 0x0002 },
+            LocPixEdge { to_loc: 195, from_pix: 397, to_pix: 409, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 188, from_pix: 396, to_pix: 394, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 190
@@ -4122,8 +4123,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132816970,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 191, from_pix: 399, to_pix: 401, dir: 0x0001 },
-            LocPixEdge { to_loc: 300, from_pix: 398, to_pix: 732, dir: 0x0002 },
+            LocPixEdge { to_loc: 191, from_pix: 399, to_pix: 401, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 300, from_pix: 398, to_pix: 732, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 191
@@ -4131,8 +4132,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132729769,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 192, from_pix: 401, to_pix: 403, dir: 0x0001 },
-            LocPixEdge { to_loc: 190, from_pix: 400, to_pix: 398, dir: 0x0002 },
+            LocPixEdge { to_loc: 192, from_pix: 401, to_pix: 403, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 190, from_pix: 400, to_pix: 398, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 192
@@ -4140,8 +4141,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132599070,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 193, from_pix: 403, to_pix: 405, dir: 0x0001 },
-            LocPixEdge { to_loc: 191, from_pix: 402, to_pix: 400, dir: 0x0002 },
+            LocPixEdge { to_loc: 193, from_pix: 403, to_pix: 405, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 191, from_pix: 402, to_pix: 400, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 193
@@ -4149,8 +4150,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132505040,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 194, from_pix: 405, to_pix: 407, dir: 0x0001 },
-            LocPixEdge { to_loc: 192, from_pix: 404, to_pix: 402, dir: 0x0002 },
+            LocPixEdge { to_loc: 194, from_pix: 405, to_pix: 407, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 192, from_pix: 404, to_pix: 402, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 194
@@ -4158,7 +4159,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132419020,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 193, from_pix: 406, to_pix: 404, dir: 0x0001 },
+            LocPixEdge { to_loc: 193, from_pix: 406, to_pix: 404, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 195
@@ -4166,12 +4167,12 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132830359,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 205, from_pix: 409, to_pix: 429, dir: 0x0001 },
-            LocPixEdge { to_loc: 189, from_pix: 408, to_pix: 396, dir: 0x0002 },
-            LocPixEdge { to_loc: 196, from_pix: 688, to_pix: 411, dir: 0x0010 },
-            LocPixEdge { to_loc: 302, from_pix: 689, to_pix: 691, dir: 0x0020 },
-            LocPixEdge { to_loc: 202, from_pix: 688, to_pix: 423, dir: 0x0010 },
-            LocPixEdge { to_loc: 205, from_pix: 688, to_pix: 429, dir: 0x0010 },
+            LocPixEdge { to_loc: 205, from_pix: 409, to_pix: 429, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 189, from_pix: 408, to_pix: 396, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 196, from_pix: 688, to_pix: 411, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 302, from_pix: 689, to_pix: 691, dir: 0x0020, lines: 0x0 },
+            LocPixEdge { to_loc: 202, from_pix: 688, to_pix: 423, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 205, from_pix: 688, to_pix: 429, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 196
@@ -4179,8 +4180,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132704510,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 197, from_pix: 411, to_pix: 413, dir: 0x0001 },
-            LocPixEdge { to_loc: 195, from_pix: 410, to_pix: 689, dir: 0x0002 },
+            LocPixEdge { to_loc: 197, from_pix: 411, to_pix: 413, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 195, from_pix: 410, to_pix: 689, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 197
@@ -4188,8 +4189,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132584420,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 198, from_pix: 413, to_pix: 415, dir: 0x0001 },
-            LocPixEdge { to_loc: 196, from_pix: 412, to_pix: 410, dir: 0x0002 },
+            LocPixEdge { to_loc: 198, from_pix: 413, to_pix: 415, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 196, from_pix: 412, to_pix: 410, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 198
@@ -4197,8 +4198,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132411110,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 199, from_pix: 415, to_pix: 417, dir: 0x0001 },
-            LocPixEdge { to_loc: 197, from_pix: 414, to_pix: 412, dir: 0x0002 },
+            LocPixEdge { to_loc: 199, from_pix: 415, to_pix: 417, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 197, from_pix: 414, to_pix: 412, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 199
@@ -4206,8 +4207,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132282560,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 200, from_pix: 417, to_pix: 419, dir: 0x0001 },
-            LocPixEdge { to_loc: 198, from_pix: 416, to_pix: 414, dir: 0x0002 },
+            LocPixEdge { to_loc: 200, from_pix: 417, to_pix: 419, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 198, from_pix: 416, to_pix: 414, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 200
@@ -4215,8 +4216,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132091000,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 201, from_pix: 419, to_pix: 421, dir: 0x0001 },
-            LocPixEdge { to_loc: 199, from_pix: 418, to_pix: 416, dir: 0x0002 },
+            LocPixEdge { to_loc: 201, from_pix: 419, to_pix: 421, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 199, from_pix: 418, to_pix: 416, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 201
@@ -4224,7 +4225,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 131974769,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 200, from_pix: 420, to_pix: 418, dir: 0x0001 },
+            LocPixEdge { to_loc: 200, from_pix: 420, to_pix: 418, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 202
@@ -4232,8 +4233,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132619480,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 203, from_pix: 423, to_pix: 425, dir: 0x0001 },
-            LocPixEdge { to_loc: 195, from_pix: 422, to_pix: 689, dir: 0x0002 },
+            LocPixEdge { to_loc: 203, from_pix: 423, to_pix: 425, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 195, from_pix: 422, to_pix: 689, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 203
@@ -4241,8 +4242,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132386890,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 204, from_pix: 425, to_pix: 427, dir: 0x0001 },
-            LocPixEdge { to_loc: 202, from_pix: 424, to_pix: 422, dir: 0x0002 },
+            LocPixEdge { to_loc: 204, from_pix: 425, to_pix: 427, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 202, from_pix: 424, to_pix: 422, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 204
@@ -4250,8 +4251,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132215390,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 4, from_pix: 427, to_pix: 8, dir: 0x0001 },
-            LocPixEdge { to_loc: 203, from_pix: 426, to_pix: 424, dir: 0x0002 },
+            LocPixEdge { to_loc: 4, from_pix: 427, to_pix: 8, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 203, from_pix: 426, to_pix: 424, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 205
@@ -4259,8 +4260,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132901470,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 206, from_pix: 429, to_pix: 431, dir: 0x0001 },
-            LocPixEdge { to_loc: 195, from_pix: 428, to_pix: 408, dir: 0x0002 },
+            LocPixEdge { to_loc: 206, from_pix: 429, to_pix: 431, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 195, from_pix: 428, to_pix: 408, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 206
@@ -4268,8 +4269,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133007180,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 207, from_pix: 431, to_pix: 433, dir: 0x0001 },
-            LocPixEdge { to_loc: 205, from_pix: 430, to_pix: 428, dir: 0x0002 },
+            LocPixEdge { to_loc: 207, from_pix: 431, to_pix: 433, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 205, from_pix: 430, to_pix: 428, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 207
@@ -4277,10 +4278,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133122870,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 216, from_pix: 433, to_pix: 451, dir: 0x0001 },
-            LocPixEdge { to_loc: 206, from_pix: 432, to_pix: 430, dir: 0x0002 },
-            LocPixEdge { to_loc: 208, from_pix: 670, to_pix: 435, dir: 0x0010 },
-            LocPixEdge { to_loc: 306, from_pix: 671, to_pix: 675, dir: 0x0020 },
+            LocPixEdge { to_loc: 216, from_pix: 433, to_pix: 451, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 206, from_pix: 432, to_pix: 430, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 208, from_pix: 670, to_pix: 435, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 306, from_pix: 671, to_pix: 675, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 208
@@ -4288,8 +4289,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133143910,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 209, from_pix: 435, to_pix: 437, dir: 0x0001 },
-            LocPixEdge { to_loc: 207, from_pix: 434, to_pix: 671, dir: 0x0002 },
+            LocPixEdge { to_loc: 209, from_pix: 435, to_pix: 437, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 207, from_pix: 434, to_pix: 671, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 209
@@ -4297,8 +4298,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133092760,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 210, from_pix: 437, to_pix: 439, dir: 0x0001 },
-            LocPixEdge { to_loc: 208, from_pix: 436, to_pix: 434, dir: 0x0002 },
+            LocPixEdge { to_loc: 210, from_pix: 437, to_pix: 439, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 208, from_pix: 436, to_pix: 434, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 210
@@ -4306,8 +4307,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132951990,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 211, from_pix: 439, to_pix: 441, dir: 0x0001 },
-            LocPixEdge { to_loc: 209, from_pix: 438, to_pix: 436, dir: 0x0002 },
+            LocPixEdge { to_loc: 211, from_pix: 439, to_pix: 441, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 209, from_pix: 438, to_pix: 436, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 211
@@ -4315,8 +4316,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132900120,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 212, from_pix: 441, to_pix: 443, dir: 0x0001 },
-            LocPixEdge { to_loc: 210, from_pix: 440, to_pix: 438, dir: 0x0002 },
+            LocPixEdge { to_loc: 212, from_pix: 441, to_pix: 443, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 210, from_pix: 440, to_pix: 438, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 212
@@ -4324,8 +4325,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132816520,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 213, from_pix: 443, to_pix: 445, dir: 0x0001 },
-            LocPixEdge { to_loc: 211, from_pix: 442, to_pix: 440, dir: 0x0002 },
+            LocPixEdge { to_loc: 213, from_pix: 443, to_pix: 445, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 211, from_pix: 442, to_pix: 440, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 213
@@ -4333,8 +4334,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132689140,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 214, from_pix: 445, to_pix: 447, dir: 0x0001 },
-            LocPixEdge { to_loc: 212, from_pix: 444, to_pix: 442, dir: 0x0002 },
+            LocPixEdge { to_loc: 214, from_pix: 445, to_pix: 447, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 212, from_pix: 444, to_pix: 442, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 214
@@ -4342,8 +4343,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132540190,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 215, from_pix: 447, to_pix: 449, dir: 0x0001 },
-            LocPixEdge { to_loc: 213, from_pix: 446, to_pix: 444, dir: 0x0002 },
+            LocPixEdge { to_loc: 215, from_pix: 447, to_pix: 449, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 213, from_pix: 446, to_pix: 444, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 215
@@ -4351,7 +4352,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132403560,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 214, from_pix: 448, to_pix: 446, dir: 0x0001 },
+            LocPixEdge { to_loc: 214, from_pix: 448, to_pix: 446, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 216
@@ -4359,10 +4360,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133286300,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 217, from_pix: 451, to_pix: 459, dir: 0x0001 },
-            LocPixEdge { to_loc: 207, from_pix: 450, to_pix: 432, dir: 0x0002 },
-            LocPixEdge { to_loc: 315, from_pix: 668, to_pix: 662, dir: 0x0010 },
-            LocPixEdge { to_loc: 316, from_pix: 669, to_pix: 453, dir: 0x0020 },
+            LocPixEdge { to_loc: 217, from_pix: 451, to_pix: 459, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 207, from_pix: 450, to_pix: 432, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 315, from_pix: 668, to_pix: 662, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 316, from_pix: 669, to_pix: 453, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 217
@@ -4370,9 +4371,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133428780,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 14, from_pix: 459, to_pix: 31, dir: 0x0001 },
-            LocPixEdge { to_loc: 216, from_pix: 458, to_pix: 450, dir: 0x0002 },
-            LocPixEdge { to_loc: 218, from_pix: 461, to_pix: 463, dir: 0x0010 },
+            LocPixEdge { to_loc: 14, from_pix: 459, to_pix: 31, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 216, from_pix: 458, to_pix: 450, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 218, from_pix: 461, to_pix: 463, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 218
@@ -4380,8 +4381,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133419880,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 219, from_pix: 463, to_pix: 467, dir: 0x0001 },
-            LocPixEdge { to_loc: 217, from_pix: 462, to_pix: 460, dir: 0x0002 },
+            LocPixEdge { to_loc: 219, from_pix: 463, to_pix: 467, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 217, from_pix: 462, to_pix: 460, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 219
@@ -4389,10 +4390,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133402350,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 312, from_pix: 467, to_pix: 654, dir: 0x0001 },
-            LocPixEdge { to_loc: 218, from_pix: 466, to_pix: 462, dir: 0x0002 },
-            LocPixEdge { to_loc: 220, from_pix: 464, to_pix: 469, dir: 0x0010 },
-            LocPixEdge { to_loc: 315, from_pix: 465, to_pix: 665, dir: 0x0020 },
+            LocPixEdge { to_loc: 312, from_pix: 467, to_pix: 654, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 218, from_pix: 466, to_pix: 462, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 220, from_pix: 464, to_pix: 469, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 315, from_pix: 465, to_pix: 665, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 220
@@ -4400,8 +4401,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133502850,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 221, from_pix: 469, to_pix: 471, dir: 0x0001 },
-            LocPixEdge { to_loc: 219, from_pix: 468, to_pix: 465, dir: 0x0002 },
+            LocPixEdge { to_loc: 221, from_pix: 469, to_pix: 471, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 219, from_pix: 468, to_pix: 465, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 221
@@ -4409,8 +4410,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133605410,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 224, from_pix: 471, to_pix: 477, dir: 0x0001 },
-            LocPixEdge { to_loc: 220, from_pix: 470, to_pix: 468, dir: 0x0002 },
+            LocPixEdge { to_loc: 224, from_pix: 471, to_pix: 477, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 220, from_pix: 470, to_pix: 468, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 222
@@ -4418,8 +4419,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133607750,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 223, from_pix: 475, to_pix: 479, dir: 0x0001 },
-            LocPixEdge { to_loc: 14, from_pix: 474, to_pix: 472, dir: 0x0002 },
+            LocPixEdge { to_loc: 223, from_pix: 475, to_pix: 479, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 14, from_pix: 474, to_pix: 472, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 223
@@ -4427,8 +4428,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133684790,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 285, from_pix: 479, to_pix: 640, dir: 0x0001 },
-            LocPixEdge { to_loc: 222, from_pix: 478, to_pix: 474, dir: 0x0002 },
+            LocPixEdge { to_loc: 285, from_pix: 479, to_pix: 640, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 222, from_pix: 478, to_pix: 474, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 224
@@ -4436,10 +4437,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133722090,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 285, from_pix: 483, to_pix: 640, dir: 0x0001 },
-            LocPixEdge { to_loc: 15, from_pix: 482, to_pix: 480, dir: 0x0002 },
-            LocPixEdge { to_loc: 225, from_pix: 477, to_pix: 485, dir: 0x0010 },
-            LocPixEdge { to_loc: 221, from_pix: 476, to_pix: 470, dir: 0x0020 },
+            LocPixEdge { to_loc: 285, from_pix: 483, to_pix: 640, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 15, from_pix: 482, to_pix: 480, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 225, from_pix: 477, to_pix: 485, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 221, from_pix: 476, to_pix: 470, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 225
@@ -4447,10 +4448,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133832570,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 226, from_pix: 485, to_pix: 489, dir: 0x0001 },
-            LocPixEdge { to_loc: 224, from_pix: 484, to_pix: 476, dir: 0x0002 },
-            LocPixEdge { to_loc: 250, from_pix: 485, to_pix: 487, dir: 0x0010 },
-            LocPixEdge { to_loc: 287, from_pix: 484, to_pix: 645, dir: 0x0020 },
+            LocPixEdge { to_loc: 226, from_pix: 485, to_pix: 489, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 224, from_pix: 484, to_pix: 476, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 250, from_pix: 485, to_pix: 487, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 287, from_pix: 484, to_pix: 645, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 226
@@ -4458,10 +4459,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133881380,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 227, from_pix: 489, to_pix: 491, dir: 0x0001 },
-            LocPixEdge { to_loc: 225, from_pix: 488, to_pix: 484, dir: 0x0010 },
-            LocPixEdge { to_loc: 250, from_pix: 488, to_pix: 563, dir: 0x0002 },
-            LocPixEdge { to_loc: 229, from_pix: 489, to_pix: 497, dir: 0x0020 },
+            LocPixEdge { to_loc: 227, from_pix: 489, to_pix: 491, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 225, from_pix: 488, to_pix: 484, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 250, from_pix: 488, to_pix: 563, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 229, from_pix: 489, to_pix: 497, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 227
@@ -4469,8 +4470,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133859270,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 228, from_pix: 491, to_pix: 493, dir: 0x0001 },
-            LocPixEdge { to_loc: 226, from_pix: 490, to_pix: 488, dir: 0x0002 },
+            LocPixEdge { to_loc: 228, from_pix: 491, to_pix: 493, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 226, from_pix: 490, to_pix: 488, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 228
@@ -4478,8 +4479,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133867270,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 30, from_pix: 493, to_pix: 495, dir: 0x0001 },
-            LocPixEdge { to_loc: 227, from_pix: 492, to_pix: 490, dir: 0x0002 },
+            LocPixEdge { to_loc: 30, from_pix: 493, to_pix: 495, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 227, from_pix: 492, to_pix: 490, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 229
@@ -4487,8 +4488,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133953840,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 230, from_pix: 497, to_pix: 499, dir: 0x0001 },
-            LocPixEdge { to_loc: 226, from_pix: 496, to_pix: 488, dir: 0x0002 },
+            LocPixEdge { to_loc: 230, from_pix: 497, to_pix: 499, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 226, from_pix: 496, to_pix: 488, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 230
@@ -4496,8 +4497,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134076810,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 231, from_pix: 499, to_pix: 501, dir: 0x0001 },
-            LocPixEdge { to_loc: 229, from_pix: 498, to_pix: 496, dir: 0x0002 },
+            LocPixEdge { to_loc: 231, from_pix: 499, to_pix: 501, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 229, from_pix: 498, to_pix: 496, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 231
@@ -4505,10 +4506,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134247240,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 232, from_pix: 501, to_pix: 512, dir: 0x0001 },
-            LocPixEdge { to_loc: 230, from_pix: 500, to_pix: 498, dir: 0x0002 },
-            LocPixEdge { to_loc: 320, from_pix: 514, to_pix: 503, dir: 0x0010 },
-            LocPixEdge { to_loc: 234, from_pix: 515, to_pix: 517, dir: 0x0020 },
+            LocPixEdge { to_loc: 232, from_pix: 501, to_pix: 512, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 230, from_pix: 500, to_pix: 498, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 320, from_pix: 514, to_pix: 503, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 234, from_pix: 515, to_pix: 517, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 232
@@ -4516,8 +4517,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134348100,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 233, from_pix: 512, to_pix: 510, dir: 0x0001 },
-            LocPixEdge { to_loc: 231, from_pix: 513, to_pix: 500, dir: 0x0002 },
+            LocPixEdge { to_loc: 233, from_pix: 512, to_pix: 510, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 231, from_pix: 513, to_pix: 500, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 233
@@ -4525,8 +4526,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134398080,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 37, from_pix: 510, to_pix: 508, dir: 0x0001 },
-            LocPixEdge { to_loc: 232, from_pix: 511, to_pix: 513, dir: 0x0002 },
+            LocPixEdge { to_loc: 37, from_pix: 510, to_pix: 508, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 232, from_pix: 511, to_pix: 513, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 234
@@ -4534,8 +4535,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134219110,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 235, from_pix: 517, to_pix: 558, dir: 0x0001 },
-            LocPixEdge { to_loc: 231, from_pix: 516, to_pix: 514, dir: 0x0002 },
+            LocPixEdge { to_loc: 235, from_pix: 517, to_pix: 558, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 231, from_pix: 516, to_pix: 514, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 235
@@ -4543,10 +4544,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134177490,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 236, from_pix: 519, to_pix: 521, dir: 0x0001 },
-            LocPixEdge { to_loc: 249, from_pix: 518, to_pix: 561, dir: 0x0002 },
-            LocPixEdge { to_loc: 248, from_pix: 558, to_pix: 556, dir: 0x0010 },
-            LocPixEdge { to_loc: 234, from_pix: 559, to_pix: 516, dir: 0x0020 },
+            LocPixEdge { to_loc: 236, from_pix: 519, to_pix: 521, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 249, from_pix: 518, to_pix: 561, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 248, from_pix: 558, to_pix: 556, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 234, from_pix: 559, to_pix: 516, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 236
@@ -4554,8 +4555,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134271420,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 237, from_pix: 521, to_pix: 523, dir: 0x0001 },
-            LocPixEdge { to_loc: 235, from_pix: 520, to_pix: 518, dir: 0x0002 },
+            LocPixEdge { to_loc: 237, from_pix: 521, to_pix: 523, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 235, from_pix: 520, to_pix: 518, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 237
@@ -4563,8 +4564,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134417950,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 238, from_pix: 523, to_pix: 525, dir: 0x0001 },
-            LocPixEdge { to_loc: 236, from_pix: 522, to_pix: 520, dir: 0x0002 },
+            LocPixEdge { to_loc: 238, from_pix: 523, to_pix: 525, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 236, from_pix: 522, to_pix: 520, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 238
@@ -4572,10 +4573,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134491570,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 68, from_pix: 530, to_pix: 528, dir: 0x0001 },
-            LocPixEdge { to_loc: 246, from_pix: 531, to_pix: 533, dir: 0x0002 },
-            LocPixEdge { to_loc: 67, from_pix: 530, to_pix: 526, dir: 0x0001 },
-            LocPixEdge { to_loc: 237, from_pix: 524, to_pix: 522, dir: 0x0010 },
+            LocPixEdge { to_loc: 68, from_pix: 530, to_pix: 528, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 246, from_pix: 531, to_pix: 533, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 67, from_pix: 530, to_pix: 526, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 237, from_pix: 524, to_pix: 522, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 239
@@ -4583,8 +4584,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134653470,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 240, from_pix: 537, to_pix: 539, dir: 0x0001 },
-            LocPixEdge { to_loc: 116, from_pix: 536, to_pix: 534, dir: 0x0002 },
+            LocPixEdge { to_loc: 240, from_pix: 537, to_pix: 539, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 116, from_pix: 536, to_pix: 534, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 240
@@ -4592,8 +4593,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134540830,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 241, from_pix: 539, to_pix: 541, dir: 0x0001 },
-            LocPixEdge { to_loc: 239, from_pix: 538, to_pix: 536, dir: 0x0002 },
+            LocPixEdge { to_loc: 241, from_pix: 539, to_pix: 541, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 239, from_pix: 538, to_pix: 536, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 241
@@ -4601,8 +4602,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134432780,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 242, from_pix: 541, to_pix: 543, dir: 0x0001 },
-            LocPixEdge { to_loc: 240, from_pix: 540, to_pix: 538, dir: 0x0002 },
+            LocPixEdge { to_loc: 242, from_pix: 541, to_pix: 543, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 240, from_pix: 540, to_pix: 538, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 242
@@ -4610,8 +4611,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134322120,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 243, from_pix: 543, to_pix: 545, dir: 0x0001 },
-            LocPixEdge { to_loc: 241, from_pix: 542, to_pix: 540, dir: 0x0002 },
+            LocPixEdge { to_loc: 243, from_pix: 543, to_pix: 545, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 241, from_pix: 542, to_pix: 540, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 243
@@ -4619,8 +4620,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134218930,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 244, from_pix: 545, to_pix: 577, dir: 0x0001 },
-            LocPixEdge { to_loc: 242, from_pix: 544, to_pix: 542, dir: 0x0002 },
+            LocPixEdge { to_loc: 244, from_pix: 545, to_pix: 577, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 242, from_pix: 544, to_pix: 542, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 244
@@ -4628,14 +4629,14 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134112670,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 261, from_pix: 548, to_pix: 605, dir: 0x0001 },
-            LocPixEdge { to_loc: 245, from_pix: 549, to_pix: 551, dir: 0x0002 },
-            LocPixEdge { to_loc: 257, from_pix: 577, to_pix: 579, dir: 0x0010 },
-            LocPixEdge { to_loc: 243, from_pix: 576, to_pix: 544, dir: 0x0020 },
-            LocPixEdge { to_loc: 262, from_pix: 546, to_pix: 589, dir: 0x0100 },
-            LocPixEdge { to_loc: 256, from_pix: 547, to_pix: 574, dir: 0x0200 },
-            LocPixEdge { to_loc: 265, from_pix: 546, to_pix: 602, dir: 0x1000 },
-            LocPixEdge { to_loc: 245, from_pix: 547, to_pix: 553, dir: 0x2000 },
+            LocPixEdge { to_loc: 261, from_pix: 548, to_pix: 605, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 245, from_pix: 549, to_pix: 551, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 257, from_pix: 577, to_pix: 579, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 243, from_pix: 576, to_pix: 544, dir: 0x0020, lines: 0x0 },
+            LocPixEdge { to_loc: 262, from_pix: 546, to_pix: 589, dir: 0x0100, lines: 0x0 },
+            LocPixEdge { to_loc: 256, from_pix: 547, to_pix: 574, dir: 0x0200, lines: 0x0 },
+            LocPixEdge { to_loc: 265, from_pix: 546, to_pix: 602, dir: 0x1000, lines: 0x0 },
+            LocPixEdge { to_loc: 245, from_pix: 547, to_pix: 553, dir: 0x2000, lines: 0x1 },
         ],
     },
     LocPixNode { // idx: 245
@@ -4643,10 +4644,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134180270,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 246, from_pix: 551, to_pix: 532, dir: 0x0001 },
-            LocPixEdge { to_loc: 244, from_pix: 550, to_pix: 548, dir: 0x0002 },
-            LocPixEdge { to_loc: 247, from_pix: 553, to_pix: 555, dir: 0x0010 },
-            LocPixEdge { to_loc: 244, from_pix: 552, to_pix: 546, dir: 0x0020 },
+            LocPixEdge { to_loc: 246, from_pix: 551, to_pix: 532, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 244, from_pix: 550, to_pix: 548, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 247, from_pix: 553, to_pix: 555, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 244, from_pix: 552, to_pix: 546, dir: 0x0020, lines: 0x1 },
         ],
     },
     LocPixNode { // idx: 246
@@ -4654,8 +4655,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134350890,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 238, from_pix: 532, to_pix: 530, dir: 0x0001 },
-            LocPixEdge { to_loc: 245, from_pix: 533, to_pix: 550, dir: 0x0002 },
+            LocPixEdge { to_loc: 238, from_pix: 532, to_pix: 530, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 245, from_pix: 533, to_pix: 550, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 247
@@ -4663,8 +4664,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134161220,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 248, from_pix: 555, to_pix: 557, dir: 0x0001 },
-            LocPixEdge { to_loc: 245, from_pix: 554, to_pix: 552, dir: 0x0002 },
+            LocPixEdge { to_loc: 248, from_pix: 555, to_pix: 557, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 245, from_pix: 554, to_pix: 552, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 248
@@ -4672,8 +4673,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134109440,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 235, from_pix: 557, to_pix: 559, dir: 0x0001 },
-            LocPixEdge { to_loc: 247, from_pix: 556, to_pix: 554, dir: 0x0002 },
+            LocPixEdge { to_loc: 235, from_pix: 557, to_pix: 559, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 247, from_pix: 556, to_pix: 554, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 249
@@ -4681,8 +4682,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134065480,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 250, from_pix: 561, to_pix: 486, dir: 0x0001 },
-            LocPixEdge { to_loc: 235, from_pix: 560, to_pix: 519, dir: 0x0002 },
+            LocPixEdge { to_loc: 250, from_pix: 561, to_pix: 486, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 235, from_pix: 560, to_pix: 519, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 250
@@ -4690,10 +4691,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133917610,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 225, from_pix: 486, to_pix: 484, dir: 0x0001 },
-            LocPixEdge { to_loc: 249, from_pix: 487, to_pix: 560, dir: 0x0002 },
-            LocPixEdge { to_loc: 251, from_pix: 563, to_pix: 565, dir: 0x0010 },
-            LocPixEdge { to_loc: 226, from_pix: 562, to_pix: 489, dir: 0x0020 },
+            LocPixEdge { to_loc: 225, from_pix: 486, to_pix: 484, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 249, from_pix: 487, to_pix: 560, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 251, from_pix: 563, to_pix: 565, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 226, from_pix: 562, to_pix: 489, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 251
@@ -4701,8 +4702,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133908620,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 252, from_pix: 565, to_pix: 583, dir: 0x0001 },
-            LocPixEdge { to_loc: 250, from_pix: 564, to_pix: 562, dir: 0x0002 },
+            LocPixEdge { to_loc: 252, from_pix: 565, to_pix: 583, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 250, from_pix: 564, to_pix: 562, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 252
@@ -4710,10 +4711,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133897200,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 253, from_pix: 567, to_pix: 569, dir: 0x0001 },
-            LocPixEdge { to_loc: 283, from_pix: 566, to_pix: 638, dir: 0x0002 },
-            LocPixEdge { to_loc: 259, from_pix: 583, to_pix: 587, dir: 0x0010 },
-            LocPixEdge { to_loc: 251, from_pix: 582, to_pix: 564, dir: 0x0020 },
+            LocPixEdge { to_loc: 253, from_pix: 567, to_pix: 569, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 283, from_pix: 566, to_pix: 638, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 259, from_pix: 583, to_pix: 587, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 251, from_pix: 582, to_pix: 564, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 253
@@ -4721,8 +4722,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133953480,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 254, from_pix: 569, to_pix: 571, dir: 0x0001 },
-            LocPixEdge { to_loc: 252, from_pix: 568, to_pix: 566, dir: 0x0002 },
+            LocPixEdge { to_loc: 254, from_pix: 569, to_pix: 571, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 252, from_pix: 568, to_pix: 566, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 254
@@ -4730,8 +4731,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134020270,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 255, from_pix: 571, to_pix: 573, dir: 0x0001 },
-            LocPixEdge { to_loc: 253, from_pix: 570, to_pix: 568, dir: 0x0002 },
+            LocPixEdge { to_loc: 255, from_pix: 571, to_pix: 573, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 253, from_pix: 570, to_pix: 568, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 255
@@ -4739,8 +4740,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134087680,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 256, from_pix: 573, to_pix: 575, dir: 0x0001 },
-            LocPixEdge { to_loc: 254, from_pix: 572, to_pix: 570, dir: 0x0002 },
+            LocPixEdge { to_loc: 256, from_pix: 573, to_pix: 575, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 254, from_pix: 572, to_pix: 570, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 256
@@ -4748,8 +4749,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134124540,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 244, from_pix: 575, to_pix: 546, dir: 0x0001 },
-            LocPixEdge { to_loc: 255, from_pix: 574, to_pix: 572, dir: 0x0002 },
+            LocPixEdge { to_loc: 244, from_pix: 575, to_pix: 546, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 255, from_pix: 574, to_pix: 572, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 257
@@ -4757,8 +4758,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134070610,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 244, from_pix: 578, to_pix: 576, dir: 0x0001 },
-            LocPixEdge { to_loc: 258, from_pix: 579, to_pix: 581, dir: 0x0002 },
+            LocPixEdge { to_loc: 244, from_pix: 578, to_pix: 576, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 258, from_pix: 579, to_pix: 581, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 258
@@ -4766,8 +4767,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133991950,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 259, from_pix: 581, to_pix: 585, dir: 0x0001 },
-            LocPixEdge { to_loc: 257, from_pix: 580, to_pix: 578, dir: 0x0002 },
+            LocPixEdge { to_loc: 259, from_pix: 581, to_pix: 585, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 257, from_pix: 580, to_pix: 578, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 259
@@ -4775,10 +4776,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133888750,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 282, from_pix: 585, to_pix: 632, dir: 0x0001 },
-            LocPixEdge { to_loc: 258, from_pix: 584, to_pix: 580, dir: 0x0002 },
-            LocPixEdge { to_loc: 260, from_pix: 587, to_pix: 626, dir: 0x0010 },
-            LocPixEdge { to_loc: 252, from_pix: 586, to_pix: 582, dir: 0x0020 },
+            LocPixEdge { to_loc: 282, from_pix: 585, to_pix: 632, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 258, from_pix: 584, to_pix: 580, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 260, from_pix: 587, to_pix: 626, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 252, from_pix: 586, to_pix: 582, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 260
@@ -4786,12 +4787,12 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133864480,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 261, from_pix: 606, to_pix: 604, dir: 0x0001 },
-            LocPixEdge { to_loc: 280, from_pix: 607, to_pix: 715, dir: 0x0002 },
-            LocPixEdge { to_loc: 271, from_pix: 628, to_pix: 609, dir: 0x0010 },
-            LocPixEdge { to_loc: 272, from_pix: 626, to_pix: 624, dir: 0x0100 },
-            LocPixEdge { to_loc: 259, from_pix: 627, to_pix: 586, dir: 0x0200 },
-            LocPixEdge { to_loc: 282, from_pix: 629, to_pix: 631, dir: 0x0020 },
+            LocPixEdge { to_loc: 261, from_pix: 606, to_pix: 604, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 280, from_pix: 607, to_pix: 715, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 271, from_pix: 628, to_pix: 609, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 272, from_pix: 626, to_pix: 624, dir: 0x0100, lines: 0x0 },
+            LocPixEdge { to_loc: 259, from_pix: 627, to_pix: 586, dir: 0x0200, lines: 0x0 },
+            LocPixEdge { to_loc: 282, from_pix: 629, to_pix: 631, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 261
@@ -4799,8 +4800,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134023590,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 244, from_pix: 604, to_pix: 549, dir: 0x0001 },
-            LocPixEdge { to_loc: 260, from_pix: 605, to_pix: 607, dir: 0x0002 },
+            LocPixEdge { to_loc: 244, from_pix: 604, to_pix: 549, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 260, from_pix: 605, to_pix: 607, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 262
@@ -4808,8 +4809,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134100900,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 263, from_pix: 589, to_pix: 591, dir: 0x0001 },
-            LocPixEdge { to_loc: 244, from_pix: 588, to_pix: 547, dir: 0x0002 },
+            LocPixEdge { to_loc: 263, from_pix: 589, to_pix: 591, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 244, from_pix: 588, to_pix: 547, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 263
@@ -4817,8 +4818,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134126250,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 264, from_pix: 591, to_pix: 593, dir: 0x0001 },
-            LocPixEdge { to_loc: 262, from_pix: 590, to_pix: 588, dir: 0x0002 },
+            LocPixEdge { to_loc: 264, from_pix: 591, to_pix: 593, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 262, from_pix: 590, to_pix: 588, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 264
@@ -4826,8 +4827,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134121570,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 121, from_pix: 593, to_pix: 595, dir: 0x0001 },
-            LocPixEdge { to_loc: 263, from_pix: 592, to_pix: 590, dir: 0x0002 },
+            LocPixEdge { to_loc: 121, from_pix: 593, to_pix: 595, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 263, from_pix: 592, to_pix: 590, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 265
@@ -4835,8 +4836,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134053080,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 266, from_pix: 602, to_pix: 600, dir: 0x0001 },
-            LocPixEdge { to_loc: 244, from_pix: 603, to_pix: 547, dir: 0x0002 },
+            LocPixEdge { to_loc: 266, from_pix: 602, to_pix: 600, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 244, from_pix: 603, to_pix: 547, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 266
@@ -4844,8 +4845,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134013970,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 267, from_pix: 600, to_pix: 598, dir: 0x0001 },
-            LocPixEdge { to_loc: 265, from_pix: 601, to_pix: 603, dir: 0x0002 },
+            LocPixEdge { to_loc: 267, from_pix: 600, to_pix: 598, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 265, from_pix: 601, to_pix: 603, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 267
@@ -4853,8 +4854,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133962290,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 268, from_pix: 598, to_pix: 596, dir: 0x0001 },
-            LocPixEdge { to_loc: 266, from_pix: 599, to_pix: 601, dir: 0x0002 },
+            LocPixEdge { to_loc: 268, from_pix: 598, to_pix: 596, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 266, from_pix: 599, to_pix: 601, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 268
@@ -4862,8 +4863,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133931539,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 158, from_pix: 596, to_pix: 311, dir: 0x0001 },
-            LocPixEdge { to_loc: 267, from_pix: 597, to_pix: 599, dir: 0x0002 },
+            LocPixEdge { to_loc: 158, from_pix: 596, to_pix: 311, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 267, from_pix: 597, to_pix: 599, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 269
@@ -4871,8 +4872,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133787270,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 270, from_pix: 612, to_pix: 610, dir: 0x0001 },
-            LocPixEdge { to_loc: 158, from_pix: 613, to_pix: 615, dir: 0x0002 },
+            LocPixEdge { to_loc: 270, from_pix: 612, to_pix: 610, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 158, from_pix: 613, to_pix: 615, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 270
@@ -4880,8 +4881,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133887940,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 271, from_pix: 610, to_pix: 608, dir: 0x0001 },
-            LocPixEdge { to_loc: 269, from_pix: 611, to_pix: 613, dir: 0x0002 },
+            LocPixEdge { to_loc: 271, from_pix: 610, to_pix: 608, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 269, from_pix: 611, to_pix: 613, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 271
@@ -4889,8 +4890,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133930640,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 260, from_pix: 608, to_pix: 629, dir: 0x0001 },
-            LocPixEdge { to_loc: 270, from_pix: 609, to_pix: 611, dir: 0x0002 },
+            LocPixEdge { to_loc: 260, from_pix: 608, to_pix: 629, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 270, from_pix: 609, to_pix: 611, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 272
@@ -4898,8 +4899,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133875900,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 273, from_pix: 624, to_pix: 622, dir: 0x0001 },
-            LocPixEdge { to_loc: 260, from_pix: 625, to_pix: 627, dir: 0x0002 },
+            LocPixEdge { to_loc: 273, from_pix: 624, to_pix: 622, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 260, from_pix: 625, to_pix: 627, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 273
@@ -4907,8 +4908,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133824120,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 274, from_pix: 622, to_pix: 620, dir: 0x0001 },
-            LocPixEdge { to_loc: 272, from_pix: 623, to_pix: 625, dir: 0x0002 },
+            LocPixEdge { to_loc: 274, from_pix: 622, to_pix: 620, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 272, from_pix: 623, to_pix: 625, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 274
@@ -4916,8 +4917,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133770370,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 275, from_pix: 620, to_pix: 618, dir: 0x0001 },
-            LocPixEdge { to_loc: 273, from_pix: 621, to_pix: 623, dir: 0x0002 },
+            LocPixEdge { to_loc: 275, from_pix: 620, to_pix: 618, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 273, from_pix: 621, to_pix: 623, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 275
@@ -4925,8 +4926,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133690180,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 159, from_pix: 618, to_pix: 616, dir: 0x0001 },
-            LocPixEdge { to_loc: 274, from_pix: 619, to_pix: 621, dir: 0x0002 },
+            LocPixEdge { to_loc: 159, from_pix: 618, to_pix: 616, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 274, from_pix: 619, to_pix: 621, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 276
@@ -4934,8 +4935,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133594590,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 159, from_pix: 719, to_pix: 336, dir: 0x0001 },
-            LocPixEdge { to_loc: 280, from_pix: 718, to_pix: 716, dir: 0x0002 },
+            LocPixEdge { to_loc: 159, from_pix: 719, to_pix: 336, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 280, from_pix: 718, to_pix: 716, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 277
@@ -4943,8 +4944,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133414210,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 176, from_pix: 722, to_pix: 720, dir: 0x0001 },
-            LocPixEdge { to_loc: 278, from_pix: 723, to_pix: 725, dir: 0x0002 },
+            LocPixEdge { to_loc: 176, from_pix: 722, to_pix: 720, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 278, from_pix: 723, to_pix: 725, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 278
@@ -4952,8 +4953,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133414210,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 293, from_pix: 725, to_pix: 706, dir: 0x0001 },
-            LocPixEdge { to_loc: 277, from_pix: 724, to_pix: 722, dir: 0x0002 },
+            LocPixEdge { to_loc: 293, from_pix: 725, to_pix: 706, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 277, from_pix: 724, to_pix: 722, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 279
@@ -4961,8 +4962,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133471020,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 294, from_pix: 708, to_pix: 704, dir: 0x0001 },
-            LocPixEdge { to_loc: 280, from_pix: 709, to_pix: 714, dir: 0x0002 },
+            LocPixEdge { to_loc: 294, from_pix: 708, to_pix: 704, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 280, from_pix: 709, to_pix: 714, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 280
@@ -4970,10 +4971,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133690719,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 260, from_pix: 714, to_pix: 606, dir: 0x0001 },
-            LocPixEdge { to_loc: 279, from_pix: 715, to_pix: 708, dir: 0x0002 },
-            LocPixEdge { to_loc: 276, from_pix: 717, to_pix: 719, dir: 0x0010 },
-            LocPixEdge { to_loc: 281, from_pix: 712, to_pix: 710, dir: 0x0100 },
+            LocPixEdge { to_loc: 260, from_pix: 714, to_pix: 606, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 279, from_pix: 715, to_pix: 708, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 276, from_pix: 717, to_pix: 719, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 281, from_pix: 712, to_pix: 710, dir: 0x0100, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 281
@@ -4981,8 +4982,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133729550,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 280, from_pix: 711, to_pix: 713, dir: 0x0001 },
-            LocPixEdge { to_loc: 282, from_pix: 710, to_pix: 633, dir: 0x0002 },
+            LocPixEdge { to_loc: 280, from_pix: 711, to_pix: 713, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 282, from_pix: 710, to_pix: 633, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 282
@@ -4990,10 +4991,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133819360,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 259, from_pix: 633, to_pix: 584, dir: 0x0001 },
-            LocPixEdge { to_loc: 260, from_pix: 630, to_pix: 628, dir: 0x0010 },
-            LocPixEdge { to_loc: 281, from_pix: 632, to_pix: 711, dir: 0x0002 },
-            LocPixEdge { to_loc: 284, from_pix: 631, to_pix: 635, dir: 0x0020 },
+            LocPixEdge { to_loc: 259, from_pix: 633, to_pix: 584, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 260, from_pix: 630, to_pix: 628, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 281, from_pix: 632, to_pix: 711, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 284, from_pix: 631, to_pix: 635, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 283
@@ -5001,8 +5002,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133837960,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 284, from_pix: 638, to_pix: 636, dir: 0x0001 },
-            LocPixEdge { to_loc: 252, from_pix: 639, to_pix: 567, dir: 0x0002 },
+            LocPixEdge { to_loc: 284, from_pix: 638, to_pix: 636, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 252, from_pix: 639, to_pix: 567, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 284
@@ -5010,10 +5011,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133765509,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 285, from_pix: 635, to_pix: 641, dir: 0x0001 },
-            LocPixEdge { to_loc: 282, from_pix: 634, to_pix: 630, dir: 0x0002 },
-            LocPixEdge { to_loc: 283, from_pix: 637, to_pix: 639, dir: 0x0010 },
-            LocPixEdge { to_loc: 286, from_pix: 636, to_pix: 643, dir: 0x0020 },
+            LocPixEdge { to_loc: 285, from_pix: 635, to_pix: 641, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 282, from_pix: 634, to_pix: 630, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 283, from_pix: 637, to_pix: 639, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 286, from_pix: 636, to_pix: 643, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 285
@@ -5021,9 +5022,9 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133820800,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 224, from_pix: 641, to_pix: 482, dir: 0x0001 },
-            LocPixEdge { to_loc: 223, from_pix: 641, to_pix: 478, dir: 0x0001 },
-            LocPixEdge { to_loc: 284, from_pix: 640, to_pix: 634, dir: 0x0002 },
+            LocPixEdge { to_loc: 224, from_pix: 641, to_pix: 482, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 223, from_pix: 641, to_pix: 478, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 284, from_pix: 640, to_pix: 634, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 286
@@ -5031,8 +5032,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133746810,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 287, from_pix: 643, to_pix: 645, dir: 0x0001 },
-            LocPixEdge { to_loc: 284, from_pix: 642, to_pix: 637, dir: 0x0002 },
+            LocPixEdge { to_loc: 287, from_pix: 643, to_pix: 645, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 284, from_pix: 642, to_pix: 637, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 287
@@ -5040,10 +5041,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133742950,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 288, from_pix: 645, to_pix: 647, dir: 0x0001 },
-            LocPixEdge { to_loc: 289, from_pix: 645, to_pix: 649, dir: 0x0010 },
-            LocPixEdge { to_loc: 286, from_pix: 644, to_pix: 642, dir: 0x0002 },
-            LocPixEdge { to_loc: 225, from_pix: 644, to_pix: 485, dir: 0x0020 },
+            LocPixEdge { to_loc: 288, from_pix: 645, to_pix: 647, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 289, from_pix: 645, to_pix: 649, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 286, from_pix: 644, to_pix: 642, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 225, from_pix: 644, to_pix: 485, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 288
@@ -5051,8 +5052,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133624560,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 290, from_pix: 647, to_pix: 651, dir: 0x0001 },
-            LocPixEdge { to_loc: 287, from_pix: 646, to_pix: 644, dir: 0x0002 },
+            LocPixEdge { to_loc: 290, from_pix: 647, to_pix: 651, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 287, from_pix: 646, to_pix: 644, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 289
@@ -5060,8 +5061,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133628610,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 290, from_pix: 649, to_pix: 651, dir: 0x0001 },
-            LocPixEdge { to_loc: 287, from_pix: 648, to_pix: 644, dir: 0x0002 },
+            LocPixEdge { to_loc: 290, from_pix: 649, to_pix: 651, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 287, from_pix: 648, to_pix: 644, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 290
@@ -5069,10 +5070,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133538260,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 291, from_pix: 651, to_pix: 653, dir: 0x0001 },
-            LocPixEdge { to_loc: 289, from_pix: 650, to_pix: 648, dir: 0x0002 },
-            LocPixEdge { to_loc: 288, from_pix: 650, to_pix: 646, dir: 0x0002 },
-            LocPixEdge { to_loc: 312, from_pix: 651, to_pix: 655, dir: 0x0010 },
+            LocPixEdge { to_loc: 291, from_pix: 651, to_pix: 653, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 289, from_pix: 650, to_pix: 648, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 288, from_pix: 650, to_pix: 646, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 312, from_pix: 651, to_pix: 655, dir: 0x0010, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 291
@@ -5080,10 +5081,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133425630,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 310, from_pix: 653, to_pix: 681, dir: 0x0001 },
-            LocPixEdge { to_loc: 292, from_pix: 653, to_pix: 701, dir: 0x0001 },
-            LocPixEdge { to_loc: 311, from_pix: 653, to_pix: 657, dir: 0x0001 },
-            LocPixEdge { to_loc: 290, from_pix: 652, to_pix: 650, dir: 0x0002 },
+            LocPixEdge { to_loc: 310, from_pix: 653, to_pix: 681, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 292, from_pix: 653, to_pix: 701, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 311, from_pix: 653, to_pix: 657, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 290, from_pix: 652, to_pix: 650, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 292
@@ -5091,12 +5092,12 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133329010,
         modes: 0b11,
         edges: &[
-            LocPixEdge { to_loc: 293, from_pix: 703, to_pix: 707, dir: 0x0001 },
-            LocPixEdge { to_loc: 310, from_pix: 702, to_pix: 698, dir: 0x0002 },
-            LocPixEdge { to_loc: 291, from_pix: 700, to_pix: 652, dir: 0x0010 },
-            LocPixEdge { to_loc: 295, from_pix: 701, to_pix: 727, dir: 0x0020 },
-            LocPixEdge { to_loc: 294, from_pix: 697, to_pix: 705, dir: 0x0100 },
-            LocPixEdge { to_loc: 303, from_pix: 696, to_pix: 694, dir: 0x0200 },
+            LocPixEdge { to_loc: 293, from_pix: 703, to_pix: 707, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 310, from_pix: 702, to_pix: 698, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 291, from_pix: 700, to_pix: 652, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 295, from_pix: 701, to_pix: 727, dir: 0x0020, lines: 0x0 },
+            LocPixEdge { to_loc: 294, from_pix: 697, to_pix: 705, dir: 0x0100, lines: 0x0 },
+            LocPixEdge { to_loc: 303, from_pix: 696, to_pix: 694, dir: 0x0200, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 293
@@ -5104,8 +5105,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133420950,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 278, from_pix: 707, to_pix: 724, dir: 0x0001 },
-            LocPixEdge { to_loc: 292, from_pix: 706, to_pix: 702, dir: 0x0002 },
+            LocPixEdge { to_loc: 278, from_pix: 707, to_pix: 724, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 292, from_pix: 706, to_pix: 702, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 294
@@ -5113,8 +5114,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133362440,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 279, from_pix: 705, to_pix: 709, dir: 0x0001 },
-            LocPixEdge { to_loc: 292, from_pix: 704, to_pix: 696, dir: 0x0002 },
+            LocPixEdge { to_loc: 279, from_pix: 705, to_pix: 709, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 292, from_pix: 704, to_pix: 696, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 295
@@ -5122,8 +5123,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133225800,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 296, from_pix: 727, to_pix: 729, dir: 0x0001 },
-            LocPixEdge { to_loc: 292, from_pix: 726, to_pix: 700, dir: 0x0002 },
+            LocPixEdge { to_loc: 296, from_pix: 727, to_pix: 729, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 292, from_pix: 726, to_pix: 700, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 296
@@ -5131,8 +5132,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133094200,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 297, from_pix: 729, to_pix: 731, dir: 0x0001 },
-            LocPixEdge { to_loc: 295, from_pix: 728, to_pix: 726, dir: 0x0002 },
+            LocPixEdge { to_loc: 297, from_pix: 729, to_pix: 731, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 295, from_pix: 728, to_pix: 726, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 297
@@ -5140,10 +5141,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133053390,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 298, from_pix: 735, to_pix: 737, dir: 0x0001 },
-            LocPixEdge { to_loc: 301, from_pix: 734, to_pix: 692, dir: 0x0002 },
-            LocPixEdge { to_loc: 296, from_pix: 730, to_pix: 728, dir: 0x0010 },
-            LocPixEdge { to_loc: 300, from_pix: 731, to_pix: 733, dir: 0x0020 },
+            LocPixEdge { to_loc: 298, from_pix: 735, to_pix: 737, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 301, from_pix: 734, to_pix: 692, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 296, from_pix: 730, to_pix: 728, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 300, from_pix: 731, to_pix: 733, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 298
@@ -5151,8 +5152,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133072170,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 299, from_pix: 737, to_pix: 739, dir: 0x0001 },
-            LocPixEdge { to_loc: 297, from_pix: 736, to_pix: 734, dir: 0x0002 },
+            LocPixEdge { to_loc: 299, from_pix: 737, to_pix: 739, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 297, from_pix: 736, to_pix: 734, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 299
@@ -5160,8 +5161,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133057070,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 178, from_pix: 739, to_pix: 741, dir: 0x0001 },
-            LocPixEdge { to_loc: 298, from_pix: 738, to_pix: 736, dir: 0x0002 },
+            LocPixEdge { to_loc: 178, from_pix: 739, to_pix: 741, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 298, from_pix: 738, to_pix: 736, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 300
@@ -5169,8 +5170,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132974640,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 190, from_pix: 733, to_pix: 399, dir: 0x0001 },
-            LocPixEdge { to_loc: 297, from_pix: 732, to_pix: 730, dir: 0x0002 },
+            LocPixEdge { to_loc: 190, from_pix: 733, to_pix: 399, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 297, from_pix: 732, to_pix: 730, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 301
@@ -5178,8 +5179,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133067770,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 304, from_pix: 692, to_pix: 686, dir: 0x0001 },
-            LocPixEdge { to_loc: 297, from_pix: 693, to_pix: 735, dir: 0x0002 },
+            LocPixEdge { to_loc: 304, from_pix: 692, to_pix: 686, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 297, from_pix: 693, to_pix: 735, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 302
@@ -5187,8 +5188,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133038640,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 303, from_pix: 691, to_pix: 695, dir: 0x0001 },
-            LocPixEdge { to_loc: 195, from_pix: 690, to_pix: 688, dir: 0x0002 },
+            LocPixEdge { to_loc: 303, from_pix: 691, to_pix: 695, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 195, from_pix: 690, to_pix: 688, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 303
@@ -5196,8 +5197,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133190020,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 292, from_pix: 695, to_pix: 697, dir: 0x0001 },
-            LocPixEdge { to_loc: 302, from_pix: 694, to_pix: 690, dir: 0x0002 },
+            LocPixEdge { to_loc: 292, from_pix: 695, to_pix: 697, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 302, from_pix: 694, to_pix: 690, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 304
@@ -5205,8 +5206,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133073520,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 305, from_pix: 686, to_pix: 684, dir: 0x0001 },
-            LocPixEdge { to_loc: 301, from_pix: 687, to_pix: 693, dir: 0x0002 },
+            LocPixEdge { to_loc: 305, from_pix: 686, to_pix: 684, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 301, from_pix: 687, to_pix: 693, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 305
@@ -5214,8 +5215,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133100850,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 306, from_pix: 684, to_pix: 672, dir: 0x0001 },
-            LocPixEdge { to_loc: 304, from_pix: 685, to_pix: 687, dir: 0x0002 },
+            LocPixEdge { to_loc: 306, from_pix: 684, to_pix: 672, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 304, from_pix: 685, to_pix: 687, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 306
@@ -5223,10 +5224,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133144090,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 314, from_pix: 672, to_pix: 666, dir: 0x0001 },
-            LocPixEdge { to_loc: 305, from_pix: 673, to_pix: 685, dir: 0x0002 },
-            LocPixEdge { to_loc: 207, from_pix: 674, to_pix: 670, dir: 0x0010 },
-            LocPixEdge { to_loc: 307, from_pix: 675, to_pix: 677, dir: 0x0020 },
+            LocPixEdge { to_loc: 314, from_pix: 672, to_pix: 666, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 305, from_pix: 673, to_pix: 685, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 207, from_pix: 674, to_pix: 670, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 307, from_pix: 675, to_pix: 677, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 307
@@ -5234,8 +5235,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133240540,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 308, from_pix: 677, to_pix: 658, dir: 0x0001 },
-            LocPixEdge { to_loc: 306, from_pix: 676, to_pix: 674, dir: 0x0002 },
+            LocPixEdge { to_loc: 308, from_pix: 677, to_pix: 658, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 306, from_pix: 676, to_pix: 674, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 308
@@ -5243,10 +5244,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133306159,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 310, from_pix: 679, to_pix: 699, dir: 0x0001 },
-            LocPixEdge { to_loc: 313, from_pix: 678, to_pix: 661, dir: 0x0002 },
-            LocPixEdge { to_loc: 311, from_pix: 658, to_pix: 656, dir: 0x0010 },
-            LocPixEdge { to_loc: 307, from_pix: 659, to_pix: 676, dir: 0x0020 },
+            LocPixEdge { to_loc: 310, from_pix: 679, to_pix: 699, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 313, from_pix: 678, to_pix: 661, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 311, from_pix: 658, to_pix: 656, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 307, from_pix: 659, to_pix: 676, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 309
@@ -5254,7 +5255,7 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133262300,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 310, from_pix: 682, to_pix: 680, dir: 0x0001 },
+            LocPixEdge { to_loc: 310, from_pix: 682, to_pix: 680, dir: 0x0001, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 310
@@ -5262,10 +5263,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133314160,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 292, from_pix: 699, to_pix: 703, dir: 0x0001 },
-            LocPixEdge { to_loc: 308, from_pix: 698, to_pix: 678, dir: 0x0002 },
-            LocPixEdge { to_loc: 291, from_pix: 680, to_pix: 652, dir: 0x0010 },
-            LocPixEdge { to_loc: 309, from_pix: 681, to_pix: 683, dir: 0x0020 },
+            LocPixEdge { to_loc: 292, from_pix: 699, to_pix: 703, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 308, from_pix: 698, to_pix: 678, dir: 0x0002, lines: 0x0 },
+            LocPixEdge { to_loc: 291, from_pix: 680, to_pix: 652, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 309, from_pix: 681, to_pix: 683, dir: 0x0020, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 311
@@ -5273,8 +5274,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133364590,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 291, from_pix: 656, to_pix: 652, dir: 0x0001 },
-            LocPixEdge { to_loc: 308, from_pix: 657, to_pix: 659, dir: 0x0002 },
+            LocPixEdge { to_loc: 291, from_pix: 656, to_pix: 652, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 308, from_pix: 657, to_pix: 659, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 312
@@ -5282,8 +5283,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133432640,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 219, from_pix: 655, to_pix: 466, dir: 0x0001 },
-            LocPixEdge { to_loc: 290, from_pix: 654, to_pix: 650, dir: 0x0002 },
+            LocPixEdge { to_loc: 219, from_pix: 655, to_pix: 466, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 290, from_pix: 654, to_pix: 650, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 313
@@ -5291,8 +5292,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133310840,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 315, from_pix: 661, to_pix: 663, dir: 0x0001 },
-            LocPixEdge { to_loc: 308, from_pix: 660, to_pix: 679, dir: 0x0002 },
+            LocPixEdge { to_loc: 315, from_pix: 661, to_pix: 663, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 308, from_pix: 660, to_pix: 679, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 314
@@ -5300,8 +5301,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133205480,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 306, from_pix: 667, to_pix: 673, dir: 0x0001 },
-            LocPixEdge { to_loc: 315, from_pix: 666, to_pix: 664, dir: 0x0002 },
+            LocPixEdge { to_loc: 306, from_pix: 667, to_pix: 673, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 315, from_pix: 666, to_pix: 664, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 315
@@ -5309,10 +5310,10 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133313530,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 313, from_pix: 662, to_pix: 660, dir: 0x0001 },
-            LocPixEdge { to_loc: 314, from_pix: 665, to_pix: 667, dir: 0x0010 },
-            LocPixEdge { to_loc: 219, from_pix: 664, to_pix: 464, dir: 0x0020 },
-            LocPixEdge { to_loc: 216, from_pix: 663, to_pix: 669, dir: 0x0002 },
+            LocPixEdge { to_loc: 313, from_pix: 662, to_pix: 660, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 314, from_pix: 665, to_pix: 667, dir: 0x0010, lines: 0x0 },
+            LocPixEdge { to_loc: 219, from_pix: 664, to_pix: 464, dir: 0x0020, lines: 0x0 },
+            LocPixEdge { to_loc: 216, from_pix: 663, to_pix: 669, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 316
@@ -5320,8 +5321,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133286750,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 317, from_pix: 453, to_pix: 455, dir: 0x0001 },
-            LocPixEdge { to_loc: 216, from_pix: 452, to_pix: 668, dir: 0x0002 },
+            LocPixEdge { to_loc: 317, from_pix: 453, to_pix: 455, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 216, from_pix: 452, to_pix: 668, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 317
@@ -5329,8 +5330,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133284050,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 318, from_pix: 455, to_pix: 457, dir: 0x0001 },
-            LocPixEdge { to_loc: 316, from_pix: 454, to_pix: 452, dir: 0x0002 },
+            LocPixEdge { to_loc: 318, from_pix: 455, to_pix: 457, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 316, from_pix: 454, to_pix: 452, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 318
@@ -5338,8 +5339,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 133248360,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 11, from_pix: 457, to_pix: 24, dir: 0x0001 },
-            LocPixEdge { to_loc: 317, from_pix: 456, to_pix: 454, dir: 0x0002 },
+            LocPixEdge { to_loc: 11, from_pix: 457, to_pix: 24, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 317, from_pix: 456, to_pix: 454, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 319
@@ -5347,8 +5348,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 132898790,
         modes: 0b01,
         edges: &[
-            LocPixEdge { to_loc: 172, from_pix: 359, to_pix: 361, dir: 0x0001 },
-            LocPixEdge { to_loc: 169, from_pix: 358, to_pix: 332, dir: 0x0002 },
+            LocPixEdge { to_loc: 172, from_pix: 359, to_pix: 361, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 169, from_pix: 358, to_pix: 332, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 320
@@ -5356,8 +5357,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134257850,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 321, from_pix: 503, to_pix: 505, dir: 0x0001 },
-            LocPixEdge { to_loc: 231, from_pix: 502, to_pix: 515, dir: 0x0002 },
+            LocPixEdge { to_loc: 321, from_pix: 503, to_pix: 505, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 231, from_pix: 502, to_pix: 515, dir: 0x0002, lines: 0x0 },
         ],
     },
     LocPixNode { // idx: 321
@@ -5365,8 +5366,8 @@ pub const LOC_PIX_NODES: [LocPixNode; 322] = [
         lng_e7: 134284010,
         modes: 0b10,
         edges: &[
-            LocPixEdge { to_loc: 36, from_pix: 505, to_pix: 507, dir: 0x0001 },
-            LocPixEdge { to_loc: 320, from_pix: 504, to_pix: 502, dir: 0x0002 },
+            LocPixEdge { to_loc: 36, from_pix: 505, to_pix: 507, dir: 0x0001, lines: 0x0 },
+            LocPixEdge { to_loc: 320, from_pix: 504, to_pix: 502, dir: 0x0002, lines: 0x0 },
         ],
     },
 ];

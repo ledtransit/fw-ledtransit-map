@@ -86,6 +86,7 @@
       "options": [
         { "label": "bln1-2512-1", "value": "bln1-2512-1" },
         { "label": "bln2-2512-1", "value": "bln2-2512-1" },
+        { "label": "bln2-2612-1", "value": "bln2-2612-1" },
         { "label": "Connected device (auto-detect)", "value": "--clear" }
       ]
     }

@@ -12,6 +12,7 @@ pub enum Product {
     Virt1_1_1,
     Bln1_2512_1,
     Bln2_2512_1,
+    Bln2_2612_1,
 }
 
 impl Product {
@@ -20,6 +21,7 @@ impl Product {
             Product::Virt1_1_1 => "virt-1-1",
             Product::Bln1_2512_1 => "bln1-2512-1",
             Product::Bln2_2512_1 => "bln2-2512-1",
+            Product::Bln2_2612_1 => "bln2-2612-1",
         }
     }
 
@@ -28,6 +30,7 @@ impl Product {
             Product::Virt1_1_1 => "Virtual",
             Product::Bln1_2512_1 => "Berlin Rapid Transit Lightmap",
             Product::Bln2_2512_1 => "Berlin Rapid Transit Lightmap XL",
+            Product::Bln2_2612_1 => "Berlin Rapid Transit Lightmap XL",
         }
     }
 }
@@ -53,6 +56,7 @@ pub struct ProductConfig {
     pub pixel_indices_special: &'static [u16], // Indices of a set of special pixels used for spinner/progress animations
     pub loc_geo_kd_tree: &'static [LocGeoKdNode], // K-D tree for geo coordinates to location mapping (0:lat/1:lng)
     pub loc_pix_nodes: &'static [LocPixNode],     // Geo nodes for location to pixel mapping
+    pub line_names: &'static [&'static str],      // Lines named by edges, see LocPixEdge::lines
     pub min_delay_minutes: u32,
     pub max_delay_minutes: u32,
     pub min_speed_kmph: u32,
@@ -78,6 +82,7 @@ pub struct LocPixEdge {
     pub from_pix: u16, // Pixel index at the source location
     pub to_pix: u16,   // Pixel index at the destination location
     pub dir: u16,      // Track direction discriminator bitmask to encode possible routing 4 x [b4]
+    pub lines: u32,    // Bitmask of line_names the edge is for, see path_find
 }
 
 pub struct Config {
@@ -121,6 +126,7 @@ pub const CONFIG: Config = Config {
         pixel_indices_special: PIXEL_INDICES_SPECIAL,
         loc_geo_kd_tree: &LOC_GEO_KD_TREE,
         loc_pix_nodes: &LOC_PIX_NODES,
+        line_names: LINE_NAMES,
         min_delay_minutes: MIN_DELAY_MINUTES,
         max_delay_minutes: MAX_DELAY_MINUTES,
         min_speed_kmph: MIN_SPEED_KMPH,

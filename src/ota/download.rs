@@ -48,7 +48,7 @@ type OtaTcpBuffers = TcpBuffers<1, TCP_TX_SIZE, TCP_RX_SIZE>;
 // On the heap, only while downloading
 pub const TCP_BUFFERS_HEAP_SIZE: usize = size_of::<OtaTcpBuffers>();
 const HTTP_MAX_NUM_HEADERS: usize = 32;
-const HTTP_BUFFER_SIZE: usize = 512;
+const HTTP_BUFFER_SIZE: usize = 1024;
 const NETWORK_TIMEOUT: Duration = Duration::from_secs(10);
 
 type HttpsConnection<'a> =

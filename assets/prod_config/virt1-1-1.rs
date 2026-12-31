@@ -14,4 +14,5 @@ pub const PIXEL_POSITIONS: [(f32, f32); PIXEL_COUNT] = [
 ];
 pub const PIXEL_INDICES_SPECIAL: &[u16] = &[];
 pub const LOC_GEO_KD_TREE: [LocGeoKdNode; 0] = [];
+pub const LINE_NAMES: &[&str] = &[];
 pub const LOC_PIX_NODES: [LocPixNode; 0] = [];
