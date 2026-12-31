@@ -1,13 +1,13 @@
 // Disruptions: the pixels of the affected track section (or the direction at
 // a stop), and their color
-use alloc::{vec, vec::Vec};
+use alloc::{format, string::String, vec, vec::Vec};
 use rgb::RGB8;
 use smart_leds::colors::BLACK;
 
 use super::{color::full_color, is_line_enabled, line_config, stop_location};
 use crate::{
     config::CONFIG,
-    display::path_find::{PathFinder, line_mask},
+    display::path_find::{LocPixEdgeDirected, PathFindError, PathFinder, line_mask},
     net::ws_client::client_proto::{DeviceConfig, DisruptionFilter, DisruptionType, Line},
     store::{
         app_settings,
@@ -50,6 +50,7 @@ pub async fn render_disruptions(frame_unix_ms: u64) {
         let Some((pixels, rgb)) = render_disruption(
             disruption_idx,
             disruption,
+            &data.feed_source,
             &data.lines,
             stop_locations,
             &config,
@@ -79,6 +80,7 @@ pub async fn render_disruptions(frame_unix_ms: u64) {
 fn render_disruption(
     disruption_idx: usize,
     disruption: &Disruption,
+    feed_source: &str,
     lines: &[Line],
     stop_locations: &[NonMax<u16>],
     config: &DeviceConfig,
@@ -141,27 +143,24 @@ fn render_disruption(
         "VIA",
     )?;
 
-    let line = line_mask(&line.name);
+    let search = PathSearch {
+        disruption_idx,
+        disruption,
+        feed_source,
+        line_name: &line.name,
+        line: line_mask(&line.name),
+    };
     let pixels = match to_loc_id {
         // Between two stops
-        Some(to_loc_id) => section_pixels(
-            disruption_idx,
-            path_finder,
-            from_loc_id,
-            via_loc_id,
-            to_loc_id,
-            line,
-            disruption.bidirectional,
-        )?,
+        Some(to_loc_id) => {
+            section_pixels(&search, path_finder, from_loc_id, via_loc_id, to_loc_id)?
+        }
         // At one stop, in a direction
         None => vec![direction_pixel(
-            disruption_idx,
+            &search,
             path_finder,
             stop_locations,
             from_loc_id,
-            line,
-            disruption.direction_hint_from_stop_id,
-            disruption.direction_hint_to_stop_id,
         )?],
     };
     Some((pixels, rgb))
@@ -208,81 +207,113 @@ fn optional_stop_location(
     Some(location)
 }
 
-fn loc_coord(loc_id: u16) -> (i32, i32) {
+// A disruption's path searches, on the edges for its line
+struct PathSearch<'a> {
+    disruption_idx: usize,
+    disruption: &'a Disruption,
+    feed_source: &'a str,
+    line_name: &'a str,
+    line: u32,
+}
+
+impl PathSearch<'_> {
+    fn find<'p>(
+        &self,
+        path_finder: &'p mut DisruptionPathFinder,
+        search_kind: &str,
+        from_loc_id: u16,
+        via_loc_id: Option<u16>,
+        to_loc_id: u16,
+    ) -> Option<&'p [LocPixEdgeDirected]> {
+        let error = match path_finder.find(from_loc_id, via_loc_id, to_loc_id, self.line) {
+            Ok(path) => return Some(path),
+            Err(error) => error,
+        };
+        self.report(search_kind, from_loc_id, via_loc_id, to_loc_id, error);
+        None
+    }
+
+    // All it takes to repeat the search on the product's map (the device info
+    // has the product and firmware), also after the disruption has ended
+    fn report(
+        &self,
+        search_kind: &str,
+        from_loc_id: u16,
+        via_loc_id: Option<u16>,
+        to_loc_id: u16,
+        error: PathFindError,
+    ) {
+        let disruption = self.disruption;
+        trace::err!(
+            "Disruption {} (ID {}, {} {}, line mask {}, {}, feed {}): no {} found from {} via {} to {} ({})",
+            self.disruption_idx,
+            disruption.disruption_id,
+            self.line_name,
+            disruption.kind.as_str_name(),
+            self.line,
+            if disruption.bidirectional {
+                "both ways"
+            } else {
+                "one way"
+            },
+            self.feed_source,
+            search_kind,
+            loc_text(Some(from_loc_id)),
+            loc_text(via_loc_id),
+            loc_text(Some(to_loc_id)),
+            error
+        );
+    }
+}
+
+// The location's ID and coordinates, "none" if not given
+fn loc_text(loc_id: Option<u16>) -> String {
+    let Some(loc_id) = loc_id else {
+        return "none".into();
+    };
     let loc = &CONFIG.cfg.loc_pix_nodes[loc_id as usize];
-    (loc.lat_e7, loc.lng_e7)
+    format!("loc ID {} at ({}, {})", loc_id, loc.lat_e7, loc.lng_e7)
 }
 
 // The pixels of the track section, in both directions if bidirectional
 fn section_pixels(
-    disruption_idx: usize,
+    search: &PathSearch,
     path_finder: &mut DisruptionPathFinder,
     from_loc_id: u16,
     via_loc_id: Option<u16>,
     to_loc_id: u16,
-    line: u32,
-    is_bidirectional: bool,
 ) -> Option<Vec<u16>> {
-    let (from_coord, to_coord) = (loc_coord(from_loc_id), loc_coord(to_loc_id));
-    let mut pixels: Vec<u16> = match path_finder.find(from_loc_id, via_loc_id, to_loc_id, line) {
-        Ok(path) => path.iter().map(|edge| edge.from_pix).collect(),
-        Err(e) => {
-            trace::err!(
-                "Disruption {} from loc ID {} at ({}, {}) to loc ID {} at ({}, {}): no path found ({})",
-                disruption_idx,
-                from_loc_id,
-                from_coord.0,
-                from_coord.1,
-                to_loc_id,
-                to_coord.0,
-                to_coord.1,
-                e
-            );
-            return None;
-        }
-    };
-    if !is_bidirectional {
+    let path = search.find(path_finder, "path", from_loc_id, via_loc_id, to_loc_id)?;
+    let mut pixels: Vec<u16> = path.iter().map(|edge| edge.from_pix).collect();
+    if !search.disruption.bidirectional {
         return Some(pixels);
     }
 
-    match path_finder.find(to_loc_id, via_loc_id, from_loc_id, line) {
-        Ok(path) => {
-            for edge in path {
-                if !pixels.contains(&edge.from_pix) {
-                    pixels.push(edge.from_pix);
-                }
-            }
-            Some(pixels)
-        }
-        Err(e) => {
-            trace::err!(
-                "Disruption {} from loc ID {} at ({}, {}) to loc ID {} at ({}, {}): no reverse path found ({})",
-                disruption_idx,
-                from_loc_id,
-                from_coord.0,
-                from_coord.1,
-                to_loc_id,
-                to_coord.0,
-                to_coord.1,
-                e
-            );
-            None
+    let path = search.find(
+        path_finder,
+        "reverse path",
+        to_loc_id,
+        via_loc_id,
+        from_loc_id,
+    )?;
+    for edge in path {
+        if !pixels.contains(&edge.from_pix) {
+            pixels.push(edge.from_pix);
         }
     }
+    Some(pixels)
 }
 
 // The pixel at the stop, toward the direction hint stop (or from it)
 fn direction_pixel(
-    disruption_idx: usize,
+    search: &PathSearch,
     path_finder: &mut DisruptionPathFinder,
     stop_locations: &[NonMax<u16>],
     from_loc_id: u16,
-    line: u32,
-    direction_hint_from_stop_id: Option<u16>,
-    direction_hint_to_stop_id: Option<u16>,
 ) -> Option<u16> {
-    let hint_to = direction_hint_to_stop_id;
-    let hint_from = direction_hint_from_stop_id;
+    let disruption_idx = search.disruption_idx;
+    let hint_to = search.disruption.direction_hint_to_stop_id;
+    let hint_from = search.disruption.direction_hint_from_stop_id;
     let Some(hint_stop_id) = hint_to.or(hint_from) else {
         trace::err!(
             "Disruption {} has no valid direction hint stop ID (malformed)",
@@ -299,27 +330,22 @@ fn direction_pixel(
         return None;
     };
 
-    let (path_from_loc_id, path_to_loc_id) = if hint_to.is_some() {
-        (from_loc_id, hint_loc_id)
+    let path = if hint_to.is_some() {
+        search.find(
+            path_finder,
+            "path to the direction stop",
+            from_loc_id,
+            None,
+            hint_loc_id,
+        )
     } else {
-        (hint_loc_id, from_loc_id)
-    };
-    match path_finder.find(path_from_loc_id, None, path_to_loc_id, line) {
-        Ok(path) => Some(path[0].from_pix),
-        Err(e) => {
-            let (from_coord, to_coord) = (loc_coord(path_from_loc_id), loc_coord(path_to_loc_id));
-            trace::err!(
-                "Disruption {} from loc ID {} at ({}, {}) to direction loc ID {} at ({}, {}): no path found ({})",
-                disruption_idx,
-                path_from_loc_id,
-                from_coord.0,
-                from_coord.1,
-                path_to_loc_id,
-                to_coord.0,
-                to_coord.1,
-                e
-            );
-            None
-        }
-    }
+        search.find(
+            path_finder,
+            "path from the direction stop",
+            hint_loc_id,
+            None,
+            from_loc_id,
+        )
+    }?;
+    Some(path[0].from_pix)
 }
